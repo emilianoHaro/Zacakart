@@ -25,7 +25,7 @@ namespace Zacakart.EditorTools
         const string RutaDatos = "Assets/_Project/Datos/calles_centro.txt";
         const string RutaEscena = "Assets/_Project/Escenas/Pista_Centro.unity";
         const float Banqueta = 2.2f;
-        const float Limite = 200f;
+        const float Limite = 340f;
 
         class Calle { public string nombre; public char tipo; public Vector2[] pts; public float Medio { get { return Ancho(tipo) * 0.5f; } } }
         struct Seg { public Vector2 a, b; public float medio; public int calle; }
@@ -41,8 +41,10 @@ namespace Zacakart.EditorTools
         // Vuelta del circuito (centro de calle), sentido horario
         static readonly Vector2[] Vuelta =
         {
-            new Vector2(-41, 31), new Vector2(47, 6), new Vector2(38, -36), new Vector2(34, -60),
-            new Vector2(29, -83), new Vector2(21, -128), new Vector2(-73, -111), new Vector2(-57, -43)
+            new Vector2(-41, 31), new Vector2(47, 6), new Vector2(59, 44), new Vector2(149, 13),
+            new Vector2(212, -7), new Vector2(205, -40), new Vector2(197, -69), new Vector2(129, -54),
+            new Vector2(88, -46), new Vector2(38, -36), new Vector2(34, -60), new Vector2(-57, -43),
+            new Vector2(-114, -34), new Vector2(-112, 10), new Vector2(-109, 48)
         };
 
         [MenuItem("Zacakart/Construir pista Centro")]
@@ -78,7 +80,7 @@ namespace Zacakart.EditorTools
             // ---------- suelo ----------
             var suelo = GameObject.CreatePrimitive(PrimitiveType.Plane);
             suelo.name = "Suelo"; suelo.transform.SetParent(raiz, false);
-            suelo.transform.localScale = new Vector3(60f, 1f, 60f);
+            suelo.transform.localScale = new Vector3(80f, 1f, 80f);
             suelo.GetComponent<Renderer>().sharedMaterial = matSuelo;
 
             // ---------- calles y banquetas ----------
@@ -236,6 +238,18 @@ namespace Zacakart.EditorTools
                 Vector2 dir = (puntos[(idx + 1) % puntos.Count] - puntos[idx]).normalized;
                 Vector2 lat = new Vector2(dir.y, -dir.x) * (i % 2 == 0 ? 1.6f : -1.6f);
                 FabricaPoderes.CrearBache(V3(puntos[idx] + lat, 0f), obst);
+            }
+
+            // ---------- cajas de poder ----------
+            var contCajas = new GameObject("CajasPoder").transform; contCajas.SetParent(raiz, false);
+            float[] fracsCajas = { 0.05f, 0.17f, 0.30f, 0.43f, 0.55f, 0.68f, 0.80f, 0.92f };
+            for (int i = 0; i < fracsCajas.Length; i++)
+            {
+                int idx = Mathf.Clamp(Mathf.RoundToInt(fracsCajas[i] * puntos.Count), 0, puntos.Count - 1);
+                Vector2 dir = (puntos[(idx + 1) % puntos.Count] - puntos[idx]).normalized;
+                Vector2 lat = new Vector2(dir.y, -dir.x);
+                for (int k = -1; k <= 1; k++)
+                    FabricaPoderes.CrearCajaPoder(V3(puntos[idx] + lat * (k * 2.6f), 0.05f), contCajas);
             }
 
             // ---------- salida / meta ----------
