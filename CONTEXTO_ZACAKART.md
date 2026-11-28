@@ -49,3 +49,12 @@ Orden: 1 carrera (cuenta 3-2-1, vueltas, posiciones) · 2 bots con dificultad y 
 - Gráficos (`Editor/ConstructorPistaCentro.Graficos.cs`): texturas procedurales guardadas como .asset de texto en `Assets/_Project/Texturas`, edificios con fachada (ventanas, puertas, rejas; una malla por color), cielo procedural, niebla, sol cálido, post-proceso (ACES, bloom, color, viñeta), MSAA 4x y sombras a 140 m en `Assets/Settings/PC_RPAsset`, árboles en banquetas. Para ver cambios: menú `Zacakart/Construir pista Centro`.
 - El constructor ahora deja `Menu` y `Pista_Centro` en Build Settings.
 - Pendiente / ideas: modelos reales de coches (FBX de Emiliano), SSAO, minimapa con zona, más pistas (Barrio Alto, Infonavit...), online real (vincular Unity Cloud), sincronizar coches con Netcode, selección de coche y personajes, tienda, música.
+
+## Sesión 2026-11-28 (noche): pantalla dividida, mapas, vehículos y bots [HECHO]
+- Bots (3e0f08d): carril propio, esquivan coches, reversa antes de reubicarse, personalidades (Agresivo/Cuidadoso/Astuto/Equilibrado), dificultad ajustable (ConfigPartida.Dificultad, PlayerPrefs zk_dif), poderes según personalidad.
+- Pantalla dividida (a501dc4): 2–4 jugadores locales (J1 WASD, luego gamepads, luego flechas). PantallaDividida convierte bots en jugadores; HUDDividido dibuja HUD/minimapa/resultados por viewport.
+- Vehículos (00be425): catálogo de 4 variantes + FBX propios. Poner FBX en Assets/_Project/Vehiculos/, menú Zacakart/Importar vehículos (FBX). Especificaciones en LEEME_VEHICULOS.txt. Selección por jugador en PlayerPrefs zk_veh0..3.
+- Mapas (436d656): Barrio Alto, Infonavit, Zona del Tecnológico, Caxcanex. Se generan con Zacakart/Mapas/Construir ... (ConstructorPistaCentro.Zonas.cs) desde Datos/calles_*.txt (OSM). Circuito automático (BuscarVuelta); las casas no se colocan sobre la ruta (ReservaCircuito). Probados: bots dan 3 vueltas sin atorarse.
+- Suposición: ubicación de Barrio Alto e Infonavit elegida por trazo de calles (OSM no trae colonias); "Caxcanex" = poblado Caxcanes. Coordenadas fáciles de cambiar en ZonaDef.
+- Sin probar: gamepads físicos, salas online, ítem "Mapa" del menú, Destructor en mapas nuevos.
+- Basura sin commitear: Assets/Screenshots, Carro_19cde6.mat, Cielo.mat, prefabs de coches (solo reordenan IDs), ProjectAuditor.
