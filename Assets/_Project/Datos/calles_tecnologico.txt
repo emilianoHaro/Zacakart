@@ -1,0 +1,42 @@
+# Calles de la Zona del Tecnológico de Tlaltenango (centro aprox. 21.7683, -103.2889).
+# Fuente: OpenStreetMap (c) colaboradores de OpenStreetMap, licencia ODbL.
+# Formato: nombre|tipo|x,z,x,z,...   (metros; x = este, z = norte). Centro de la zona = 0,0.
+# tipo: p = principal, s = secundaria, t = terciaria, r = residencial
+Ramal a San Antonio|t|221,-70,208,-10,194,60,178,118,176,133
+Calle sin nombre|r|110,117,110,131
+Calle sin nombre|r|311,121,308,113,307,108,308,99,322,65,326,57
+Calle sin nombre|r|308,113,311,112,316,111
+Calle sin nombre|r|128,186,186,168
+Calle sin nombre|r|-210,42,-170,24,-157,18
+Calle Rosales|r|-180,111,-210,42,-238,-18
+Calle sin nombre|r|-137,4,-139,-82,-131,-104,-112,-139,-87,-155,-39,-160,-14,-155,-4,-147,6,-115,13,-74,15,38,17,68
+Calle sin nombre|r|-119,76,-120,4
+Calle sin nombre|r|-100,76,-104,76,-119,76
+Calle sin nombre|r|-120,4,-106,3,-103,4,-101,6,-99,72,-100,76
+Calle sin nombre|r|-35,279,139,219
+Calle sin nombre|r|110,131,119,157,128,186,139,219
+Calle sin nombre|r|311,121,316,132,311,205,311,296,312,312,312,325
+Calle sin nombre|r|-136,110,-137,76,-138,10,-137,4,-120,4
+Calle sin nombre|r|-137,76,-119,76
+Calle sin nombre|r|-140,120,-136,110
+Calle sin nombre|r|221,-70,275,-68,278,-65,280,-58,271,-15,267,-11,259,-9,208,-10
+Calle Real del Monte|r|-277,-3,-238,-18,-185,-36,-172,-41
+Calle Roble|r|-307,85,-259,64,-210,42
+Calle sin nombre|r|-315,-124,-324,-120
+Calle sin nombre|r|-319,-237,-288,-238,-282,-236,-280,-233,-280,-171,-282,-168,-286,-166,-316,-162
+Calle sin nombre|r|-223,-183,-228,-251
+Calle sin nombre|r|-328,-248,-319,-248,-228,-251,-210,-252,-208,-188
+Boulevard 18 de Julio|r|-319,-258,-319,-248,-319,-237,-317,-205,-316,-162,-315,-129,-315,-124,-312,-44,-307,85,-306,140,-305,174,-300,184
+Boulevard 18 de Julio|r|-306,188,-312,180,-313,166,-314,140,-315,85,-324,-120,-324,-129,-327,-204,-328,-248,-328,-258
+Calle Hacienda la Purísima|r|278,-65,284,-73,291,-74
+Calle Tecnológico|p|316,132,176,133,110,131,-140,120,-161,119,-195,124,-239,141,-294,179,-300,184
+Calle Tecnológico|p|-305,174,-272,149,-237,127,-231,125,-210,117,-180,111,-154,110,-136,110,-100,111,15,114,110,117,178,118,311,121
+Calle Real del Monte|r|-172,-41,-170,-48,-171,-71,-174,-85,-173,-97,-179,-126,-192,-170,-197,-182,-208,-188
+Calle Real del Bosque|r|-231,125,-259,64,-274,29,-276,18,-277,7,-277,-3,-280,-46,-284,-85,-281,-90
+Calle sin nombre|r|-185,-36,-170,24
+Calle Real del Valle|r|-312,-44,-280,-46,-174,-85
+Calle Real del Bosque|r|-281,-90,-179,-126
+Calle sin nombre|r|311,205,272,205
+Calle sin nombre|r|-287,199,-254,175,-236,169,-144,141,-138,139,90,149,95,150,103,161,119,157
+Calle Caobas|p|-300,184,-306,188
+Calle Caobas|p|-312,180,-305,174

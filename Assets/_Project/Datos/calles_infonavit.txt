@@ -1,0 +1,36 @@
+# Calles de la zona Infonavit de Tlaltenango (centro aprox. 21.7925, -103.2955; trazo de calles Costa Rica, Panamá, Brasil...).
+# Fuente: OpenStreetMap (c) colaboradores de OpenStreetMap, licencia ODbL.
+# Formato: nombre|tipo|x,z,x,z,...   (metros; x = este, z = norte). Centro de la zona = 0,0.
+# tipo: p = principal, s = secundaria, t = terciaria, r = residencial
+Calle Libramiento Tránsito Pesado|p|-316,154,-256,93,-244,80,-105,-41,-75,-69,-55,-90,-44,-102,-36,-116,-27,-136,-21,-159,-15,-181,-12,-203,-11,-217,-8,-257
+Calle Abedul|r|-278,-233,-273,-235,-225,-245
+Calle Encino|r|-177,-264,-148,-192,-146,-187
+Calle Pinos|r|-148,-192,-179,-149,-185,-145,-236,-125
+Calle Jacarandas|r|-185,-145,-225,-245
+Calle Costa Rica|r|-105,-41,-81,9,-64,46,-45,92,-40,99
+Calle Panamá|r|8,-98,-15,-65,-81,9
+Calle Brasil|r|-15,-65,-8,1,-5,54,4,73,36,118
+Calle Paraguay|r|81,95,36,118,-7,140
+Calle Uruguay|r|70,-4,-5,54
+Calle Perú|r|-8,1,-64,46
+Calle sin nombre|p|-324,157,-316,154
+Calle sin nombre|r|267,310,278,275,292,235,293,234,296,220,297,188,220,-4,220,-30,231,-113,235,-160,236,-184,229,-224,212,-249,189,-273,175,-280
+Calle sin nombre|r|-296,-319,-319,-312
+Calle Cactus|r|-146,-187,-104,-231,-49,-253,-8,-257
+Calle Magueyes|r|-147,-124,-131,-152,-105,-182,-97,-192,-77,-200,-66,-205,-34,-213,-11,-217
+Calle Mezquites|r|-132,-85,-91,-121,-77,-146,-67,-170,-66,-205
+Calle Los Sauces|r|-70,154,-102,179,-124,191,-184,214
+Calle Nopales|r|-147,-124,-132,-85,-105,-41
+Calle sin nombre|r|198,-229,48,-214,44,-217,42,-223,46,-241,46,-248,44,-251,37,-254,3,-257,-8,-257
+Calle sin nombre|r|293,234,305,249,316,251,325,247
+Calle sin nombre|r|205,-187,89,-171,74,-167,58,-155,8,-98
+Calle Nopal|r|-146,-187,-131,-152
+Calle Río Grande|r|-225,-245,-177,-264,-135,-287,-122,-300
+Privada La Palma|r|-244,80,-233,109,-220,135,-207,158,-188,163,-180,162,-166,156
+Calle Pirul|r|-236,-125,-278,-233
+Calle sin nombre|r|-24,-107,-18,-128,-12,-148,-5,-157,0,-180,0,-205,1,-217,3,-231,3,-248,3,-257
+Calle sin nombre|r|-44,-102,-24,-107,-12,-107,2,-103,8,-98
+Calle Paraguay|r|-40,99,4,73,75,34
+Calle Costa Rica|r|-40,99,-51,126,-70,154
+Calle Santa Ana|r|-256,93,-218,181,-184,214,-85,316
+Calle sin nombre|r|235,-160,215,-164,212,-167,208,-171,205,-187,198,-229

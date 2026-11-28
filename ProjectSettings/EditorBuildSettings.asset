@@ -11,5 +11,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Escenas/Pista_Centro.unity
     guid: abaa7f2572a67bc408c5f728030a4345
+  - enabled: 1
+    path: Assets/_Project/Escenas/Pista_BarrioAlto.unity
+    guid: 465875d13f81eb04aae11dcfe4670574
+  - enabled: 1
+    path: Assets/_Project/Escenas/Pista_Infonavit.unity
+    guid: 7d8a793a0fd39d94495782aed853d0c8
+  - enabled: 1
+    path: Assets/_Project/Escenas/Pista_Tecnologico.unity
+    guid: 1dc505cfaa5fbc74f8a4dad6dfa061dc
+  - enabled: 1
+    path: Assets/_Project/Escenas/Pista_Caxcanex.unity
+    guid: 896d4023039e9a64280e27ce31fe3eda
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

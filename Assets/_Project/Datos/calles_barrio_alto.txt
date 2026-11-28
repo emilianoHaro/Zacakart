@@ -1,0 +1,22 @@
+# Calles de la zona Barrio Alto de Tlaltenango (centro aprox. 21.7870, -103.3120).
+# Fuente: OpenStreetMap (c) colaboradores de OpenStreetMap, licencia ODbL.
+# Formato: nombre|tipo|x,z,x,z,...   (metros; x = este, z = norte). Centro de la zona = 0,0.
+# tipo: p = principal, s = secundaria, t = terciaria, r = residencial
+Calle Guillermo Prieto|r|63,-156,36,-287
+Calle González Bocanegra|r|178,-182,171,-167,155,-141,126,-112,91,-79,58,-47,49,-42,39,-40
+Calle Cristóbal Colón|r|224,-326,247,-235
+Calle Francisco I. Madero|r|-108,-326,-138,-311,-216,-272,-272,-244
+Calle 20 de Noviembre|r|133,-172,107,-304
+Calle Sebastián Lerdo de Tejada|r|-43,-132,63,-156,133,-172,178,-182,181,-184,185,-188,187,-191
+Calle Venustiano Carranza|r|39,-40,-23,-75,-29,-83,-33,-95,-43,-132,-70,-264,-73,-277,-74,-283,-71,-291
+Calle Ramón López Velarde|r|187,-191,186,-199,164,-317
+Calle sin nombre|r|-81,-262,-81,-269,-81,-277,-83,-292,-75,-329
+Calle sin nombre|r|-292,324,-303,315
+Calle Sebastián Lerdo de Tejada|r|247,-235,214,-223,187,-191
+Calle Guillermo Prieto|r|39,-40,24,-94,20,-107
+Calle Libertad Poniente|r|224,-326,198,-324,164,-317,107,-304,36,-287,-70,-264,-81,-262
+Calle sin nombre|r|-100,-250,-106,-264,-120,-282,-129,-290,-133,-298,-138,-311
+Calle Juan Escutia|r|-71,-291,-63,-300
+Calle Libertad Poniente|r|-313,-86,-100,-250,-81,-262
+Calle sin nombre|r|91,-79,86,-103
+Privada Jaime Nunó|r|-33,-95,20,-107,68,-119

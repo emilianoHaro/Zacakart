@@ -21,7 +21,7 @@ namespace Zacakart.UI
         bool ocupado;
         bool online;
 
-        static readonly string[] principal = { "Jugar", "Pantalla dividida (local)", "Garaje", "Crear sala (online)", "Unirse con código", "Salir" };
+        static string[] principal { get { return new[] { "Jugar", "Pantalla dividida (local)", "Garaje", "Mapa: " + ConfigPartida.NombreMapa, "Crear sala (online)", "Unirse con código", "Salir" }; } }
         static string[] modosTxt = BuildModos();
         static readonly string[] divididaTxt = { "2 jugadores", "3 jugadores", "4 jugadores", "Volver" };
         static readonly string[] codigoTxt = { "Entrar a la sala", "Volver" };
@@ -56,7 +56,7 @@ namespace Zacakart.UI
         Rect[] Rs(int n)
         {
             float s = S;
-            float y = pantalla == Pantalla.Modos ? Screen.height * 0.30f : (pantalla == Pantalla.Garaje ? Screen.height * 0.26f : Screen.height * 0.40f);
+            float y = pantalla == Pantalla.Modos ? Screen.height * 0.30f : (pantalla == Pantalla.Garaje ? Screen.height * 0.26f : (pantalla == Pantalla.Principal ? Screen.height * 0.30f : Screen.height * 0.40f));
             return MenuLista.Rects(n, y, 560 * s, 74 * s, 16 * s);
         }
 
@@ -72,6 +72,7 @@ namespace Zacakart.UI
             bool atras;
             int ok = lista.Actualizar(Rs(n), out atras);
             if (pantalla == Pantalla.Codigo && Keyboard.current != null && Keyboard.current.backspaceKey.wasPressedThisFrame) atras = false;
+            if (pantalla == Pantalla.Principal && lista.sel == 3 && lista.lateral != 0) ConfigPartida.Mapa = ConfigPartida.Mapa + lista.lateral;
             if (pantalla == Pantalla.Garaje && lista.lateral != 0 && lista.sel < 4) CatalogoVehiculos.Cambiar(lista.sel, lista.lateral);
             if (atras && pantalla != Pantalla.Principal) { Ir(Pantalla.Principal); return; }
             if (ok < 0) return;
@@ -82,8 +83,9 @@ namespace Zacakart.UI
                     if (ok == 0) Ir(Pantalla.Modos);
                     else if (ok == 1) Ir(Pantalla.Dividida);
                     else if (ok == 2) Ir(Pantalla.Garaje);
-                    else if (ok == 3) { online = true; ConfigPartida.JugadoresLocales = 1; ConfigPartida.Modo = ModoJuego.Carrera; Crear(); }
-                    else if (ok == 4) Ir(Pantalla.Codigo);
+                    else if (ok == 3) ConfigPartida.Mapa = ConfigPartida.Mapa + 1;
+                    else if (ok == 4) { online = true; ConfigPartida.JugadoresLocales = 1; ConfigPartida.Modo = ModoJuego.Carrera; Crear(); }
+                    else if (ok == 5) Ir(Pantalla.Codigo);
                     else Salir();
                     break;
                 case Pantalla.Garaje:
@@ -91,7 +93,7 @@ namespace Zacakart.UI
                     else if (ok >= 0) CatalogoVehiculos.Cambiar(ok, 1);
                     break;
                 case Pantalla.Dividida:
-                    if (ok < 3) { ConfigPartida.JugadoresLocales = ok + 2; ConfigPartida.Modo = ModoJuego.Carrera; SceneManager.LoadScene(escenaJuego); }
+                    if (ok < 3) { ConfigPartida.JugadoresLocales = ok + 2; ConfigPartida.Modo = ModoJuego.Carrera; SceneManager.LoadScene(ConfigPartida.Escena); }
                     else Ir(Pantalla.Principal);
                     break;
                 case Pantalla.Modos:
@@ -101,7 +103,7 @@ namespace Zacakart.UI
                         modosTxt = BuildModos();
                     }
                     else if (ok > ConfigPartida.Todos.Length) Ir(Pantalla.Principal);
-                    else { ConfigPartida.JugadoresLocales = 1; ConfigPartida.Modo = ConfigPartida.Todos[ok]; SceneManager.LoadScene(escenaJuego); }
+                    else { ConfigPartida.JugadoresLocales = 1; ConfigPartida.Modo = ConfigPartida.Todos[ok]; SceneManager.LoadScene(ConfigPartida.Escena); }
                     break;
                 case Pantalla.Codigo:
                     if (ok == 0) Unirse(); else Ir(Pantalla.Principal);
@@ -128,7 +130,7 @@ namespace Zacakart.UI
                 string c = await ServicioSalas.Crear();
                 estado = "Sala creada. Código: " + c;
                 await System.Threading.Tasks.Task.Delay(1800);
-                SceneManager.LoadScene(escenaJuego);
+                SceneManager.LoadScene(ConfigPartida.Escena);
             }
             catch (Exception e) { estado = "No se pudo crear la sala: " + e.Message; Debug.LogWarning(estado); ocupado = false; }
         }
@@ -137,7 +139,7 @@ namespace Zacakart.UI
         {
             if (codigo.Length < 4) { estado = "Escribe el código de la sala."; return; }
             ocupado = true; estado = "Uniéndose...";
-            try { await ServicioSalas.Unirse(codigo); SceneManager.LoadScene(escenaJuego); }
+            try { await ServicioSalas.Unirse(codigo); SceneManager.LoadScene(ConfigPartida.Escena); }
             catch (Exception e) { estado = "No se pudo unir: " + e.Message; Debug.LogWarning(estado); ocupado = false; }
         }
 

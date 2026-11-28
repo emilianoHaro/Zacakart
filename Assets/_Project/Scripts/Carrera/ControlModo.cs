@@ -184,6 +184,19 @@ namespace Zacakart.Carrera
         void CrearZona()
         {
             lineaA = NuevaLinea("ZonaA"); lineaB = NuevaLinea("ZonaB");
+            // en los mapas nuevos la arena se centra en el circuito (el Centro conserva sus valores)
+            var circ = Circuito.Instancia;
+            if (circ != null && circ.Cantidad > 0 && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Pista_Centro")
+            {
+                Vector2 c = Vector2.zero;
+                for (int i = 0; i < circ.Cantidad; i++) { Vector3 q = circ.Punto(i); c += new Vector2(q.x, q.z); }
+                c /= circ.Cantidad;
+                float r = 0f;
+                for (int i = 0; i < circ.Cantidad; i++) { Vector3 q = circ.Punto(i); r = Mathf.Max(r, (new Vector2(q.x, q.z) - c).magnitude); }
+                centroArena = c;
+                radioInicial = Mathf.Clamp(r * 1.1f, 110f, 280f);
+                radioFinal = radioInicial * 0.4f;
+            }
             RadioZona = radioInicial;
         }
 

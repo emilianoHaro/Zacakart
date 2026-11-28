@@ -12,6 +12,17 @@ namespace Zacakart.Carrera
         /// <summary>Jugadores en la misma pantalla (1 = normal, 2-4 = pantalla dividida).</summary>
         public static int JugadoresLocales = 1;
 
+        public static readonly string[] MapasNombre = { "Centro", "Barrio Alto", "Infonavit", "Zona del Tecnológico", "Caxcanex" };
+        public static readonly string[] MapasEscena = { "Pista_Centro", "Pista_BarrioAlto", "Pista_Infonavit", "Pista_Tecnologico", "Pista_Caxcanex" };
+        static int mapa = UnityEngine.Mathf.Clamp(UnityEngine.PlayerPrefs.GetInt("zk_mapa", 0), 0, 4);
+        public static int Mapa
+        {
+            get { return mapa; }
+            set { mapa = ((value % MapasEscena.Length) + MapasEscena.Length) % MapasEscena.Length; UnityEngine.PlayerPrefs.SetInt("zk_mapa", mapa); }
+        }
+        public static string NombreMapa { get { return MapasNombre[mapa]; } }
+        public static string Escena { get { return MapasEscena[mapa]; } }
+
         static Dificultad dif = (Dificultad)UnityEngine.PlayerPrefs.GetInt("zk_dif", 0);
         public static Dificultad Dif
         {

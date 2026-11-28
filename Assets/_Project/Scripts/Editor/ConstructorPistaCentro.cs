@@ -26,7 +26,7 @@ namespace Zacakart.EditorTools
         const string RutaDatos = "Assets/_Project/Datos/calles_centro.txt";
         const string RutaEscena = "Assets/_Project/Escenas/Pista_Centro.unity";
         const float Banqueta = 2.2f;
-        const float Limite = 340f;
+        static float Limite = 340f;
 
         class Calle { public string nombre; public char tipo; public Vector2[] pts; public float Medio { get { return Ancho(tipo) * 0.5f; } } }
         struct Seg { public Vector2 a, b; public float medio; public int calle; }
@@ -51,6 +51,7 @@ namespace Zacakart.EditorTools
         [MenuItem("Zacakart/Construir pista Centro")]
         public static void Construir()
         {
+            Limite = 340f; ReservaCircuito = null;
             var calles = Leer();
             var segs = new List<Seg>();
             for (int i = 0; i < calles.Count; i++)
@@ -358,10 +359,10 @@ namespace Zacakart.EditorTools
         // =====================================================================
         // Datos
         // =====================================================================
-        static List<Calle> Leer()
+        static List<Calle> Leer(string ruta = RutaDatos)
         {
             var lista = new List<Calle>();
-            foreach (var linea in File.ReadAllLines(RutaDatos))
+            foreach (var linea in File.ReadAllLines(ruta))
             {
                 if (string.IsNullOrWhiteSpace(linea) || linea.StartsWith("#")) continue;
                 var partes = linea.Split('|');
@@ -544,6 +545,8 @@ namespace Zacakart.EditorTools
             return true;
         }
 
+        static List<Vector2> ReservaCircuito;
+
         static bool Valida(Caja caja, List<Seg> segs, Vector2[] zonaPlaza, List<Caja> existentes)
         {
             var pts = new List<Vector2>(Esquinas(caja)) { caja.c };
@@ -555,6 +558,13 @@ namespace Zacakart.EditorTools
                 for (int i = 0; i < segs.Count; i++)
                     if (DistSeg(p, segs[i].a, segs[i].b) < segs[i].medio + Banqueta - 0.2f) return false;
             }
+            if (ReservaCircuito != null)
+                for (int i = 0; i < ReservaCircuito.Count; i++)
+                {
+                    Vector2 d = ReservaCircuito[i] - caja.c;
+                    if (d.sqrMagnitude > 900f) continue;
+                    if (Mathf.Abs(Vector2.Dot(d, caja.ax)) < caja.hx + 3f && Mathf.Abs(Vector2.Dot(d, caja.az)) < caja.hz + 3f) return false;
+                }
             for (int i = 0; i < existentes.Count; i++)
                 if ((existentes[i].c - caja.c).sqrMagnitude < 400f && Solapan(existentes[i], caja, 0.25f)) return false;
             return true;
