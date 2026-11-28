@@ -12,7 +12,7 @@ namespace Zacakart.UI
     {
         public string escenaJuego = "Pista_Centro";
 
-        enum Pantalla { Principal, Modos, Codigo }
+        enum Pantalla { Principal, Modos, Codigo, Dividida }
         Pantalla pantalla = Pantalla.Principal;
         readonly MenuLista lista = new MenuLista();
         string codigo = "";
@@ -20,8 +20,9 @@ namespace Zacakart.UI
         bool ocupado;
         bool online;
 
-        static readonly string[] principal = { "Jugar", "Crear sala (online)", "Unirse con código", "Salir" };
+        static readonly string[] principal = { "Jugar", "Pantalla dividida (local)", "Crear sala (online)", "Unirse con código", "Salir" };
         static string[] modosTxt = BuildModos();
+        static readonly string[] divididaTxt = { "2 jugadores", "3 jugadores", "4 jugadores", "Volver" };
         static readonly string[] codigoTxt = { "Entrar a la sala", "Volver" };
         GUIStyle titulo, sub, caja;
 
@@ -66,7 +67,7 @@ namespace Zacakart.UI
                 var k = Keyboard.current;
                 if (k != null && k.backspaceKey.wasPressedThisFrame && codigo.Length > 0) codigo = codigo.Substring(0, codigo.Length - 1);
             }
-            int n = pantalla == Pantalla.Principal ? principal.Length : (pantalla == Pantalla.Modos ? modosTxt.Length : codigoTxt.Length);
+            int n = pantalla == Pantalla.Principal ? principal.Length : (pantalla == Pantalla.Modos ? modosTxt.Length : (pantalla == Pantalla.Dividida ? divididaTxt.Length : codigoTxt.Length));
             bool atras;
             int ok = lista.Actualizar(Rs(n), out atras);
             if (pantalla == Pantalla.Codigo && Keyboard.current != null && Keyboard.current.backspaceKey.wasPressedThisFrame) atras = false;
@@ -77,9 +78,14 @@ namespace Zacakart.UI
             {
                 case Pantalla.Principal:
                     if (ok == 0) Ir(Pantalla.Modos);
-                    else if (ok == 1) { online = true; ConfigPartida.Modo = ModoJuego.Carrera; Crear(); }
-                    else if (ok == 2) Ir(Pantalla.Codigo);
+                    else if (ok == 1) Ir(Pantalla.Dividida);
+                    else if (ok == 2) { online = true; ConfigPartida.JugadoresLocales = 1; ConfigPartida.Modo = ModoJuego.Carrera; Crear(); }
+                    else if (ok == 3) Ir(Pantalla.Codigo);
                     else Salir();
+                    break;
+                case Pantalla.Dividida:
+                    if (ok < 3) { ConfigPartida.JugadoresLocales = ok + 2; ConfigPartida.Modo = ModoJuego.Carrera; SceneManager.LoadScene(escenaJuego); }
+                    else Ir(Pantalla.Principal);
                     break;
                 case Pantalla.Modos:
                     if (ok == ConfigPartida.Todos.Length)
@@ -88,7 +94,7 @@ namespace Zacakart.UI
                         modosTxt = BuildModos();
                     }
                     else if (ok > ConfigPartida.Todos.Length) Ir(Pantalla.Principal);
-                    else { ConfigPartida.Modo = ConfigPartida.Todos[ok]; SceneManager.LoadScene(escenaJuego); }
+                    else { ConfigPartida.JugadoresLocales = 1; ConfigPartida.Modo = ConfigPartida.Todos[ok]; SceneManager.LoadScene(escenaJuego); }
                     break;
                 case Pantalla.Codigo:
                     if (ok == 0) Unirse(); else Ir(Pantalla.Principal);
@@ -161,6 +167,15 @@ namespace Zacakart.UI
                 lista.Dibujar(modosTxt, rs, s);
                 string d = lista.sel < ConfigPartida.Todos.Length ? ConfigPartida.Descripcion(ConfigPartida.Todos[lista.sel]) : (lista.sel == ConfigPartida.Todos.Length ? "Cambia la dificultad de los bots (Mixta = cada bot tiene la suya)." : "Regresar al menú principal.");
                 MenuLista.Subtitulo(new Rect(Screen.width * 0.5f - 460 * s, rs[rs.Length - 1].yMax + 24 * s, 920 * s, 90 * s), d, s, new Color(1f, 0.95f, 0.7f));
+            }
+            else if (pantalla == Pantalla.Dividida)
+            {
+                var rs = Rs(divididaTxt.Length);
+                lista.Dibujar(divididaTxt, rs, s);
+                int pads = Gamepad.all.Count;
+                string d = "J1: teclado WASD. " + (pads > 0 ? pads + " control(es) detectado(s): J2.. los usan en orden." : "Sin controles: J2 usa las flechas del teclado.")
+                    + " Modo carrera, 3 vueltas; el resto de coches son bots.";
+                MenuLista.Subtitulo(new Rect(Screen.width * 0.5f - 460 * s, rs[rs.Length - 1].yMax + 24 * s, 920 * s, 110 * s), d, s, new Color(1f, 0.95f, 0.7f));
             }
             else
             {

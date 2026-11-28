@@ -9,6 +9,9 @@ namespace Zacakart.Carrera
     {
         public static ModoJuego Modo = ModoJuego.Carrera;
 
+        /// <summary>Jugadores en la misma pantalla (1 = normal, 2-4 = pantalla dividida).</summary>
+        public static int JugadoresLocales = 1;
+
         static Dificultad dif = (Dificultad)UnityEngine.PlayerPrefs.GetInt("zk_dif", 0);
         public static Dificultad Dif
         {

@@ -554,7 +554,7 @@ namespace Zacakart.Carrera
         void OnGUI()
         {
             var cr = ControlCarrera.Instancia;
-            if (cr == null || !listo || ControlCarrera.Pausado) return;
+            if (cr == null || !listo || ControlCarrera.Pausado || PantallaDividida.Activa) return;
             float s = Screen.height / 1080f;
             Estilos(s);
 

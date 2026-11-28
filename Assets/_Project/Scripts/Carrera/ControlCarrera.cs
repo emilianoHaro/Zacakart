@@ -33,6 +33,7 @@ namespace Zacakart.Carrera
     /// Controla la carrera: cuenta regresiva 3-2-1, vueltas, posiciones y resultados.
     /// Mide el avance de cada coche sobre los puntos del circuito.
     /// </summary>
+    [DefaultExecutionOrder(-100)]
     public class ControlCarrera : MonoBehaviour
     {
         public static ControlCarrera Instancia { get; private set; }
@@ -58,6 +59,7 @@ namespace Zacakart.Carrera
 
         readonly List<Corredor> corredores = new List<Corredor>();
         readonly List<Corredor> orden = new List<Corredor>();
+        readonly List<Corredor> humanos = new List<Corredor>();
         float tCuenta, t0, tYa, finJugador;
         int ultimoNumero = -1;
         Circuito circuito;
@@ -75,11 +77,16 @@ namespace Zacakart.Carrera
         void Start()
         {
             circuito = Circuito.Instancia;
+            PantallaDividida.CrearSiHaceFalta();
             foreach (var c in ControladorCarro.Todos)
             {
                 if (c == null) continue;
                 var cor = new Corredor { carro = c, nombre = c.name, esJugador = c.GetComponent<EntradaJugador>() != null };
-                if (cor.esJugador) { cor.nombre = "Tú"; Jugador = cor; }
+                if (cor.esJugador)
+                {
+                    if (PantallaDividida.Activa) humanos.Add(cor); else cor.nombre = "Tú";
+                    if (!PantallaDividida.Activa || Jugador == null || c.name == "Jugador 1") Jugador = cor;
+                }
                 var b = c.carroceria != null ? c.carroceria.Find("Base") : null;
                 if (b != null)
                 {
@@ -142,10 +149,17 @@ namespace Zacakart.Carrera
             for (int i = 0; i < corredores.Count; i++) Medir(corredores[i], t);
             Ordenar();
 
-            if (Estado == EstadoCarrera.EnCurso && Jugador != null && Jugador.termino)
+            bool fin = Jugador != null && Jugador.termino;
+            float tFin = fin ? Jugador.tiempoFinal : 0f;
+            if (PantallaDividida.Activa && humanos.Count > 0)
+            {
+                fin = true;
+                for (int h = 0; h < humanos.Count; h++) { if (!humanos[h].termino) fin = false; else tFin = Mathf.Max(tFin, humanos[h].tiempoFinal); }
+            }
+            if (Estado == EstadoCarrera.EnCurso && fin)
             {
                 Estado = EstadoCarrera.Terminada;
-                finJugador = Jugador.tiempoFinal;
+                finJugador = tFin;
             }
         }
 
