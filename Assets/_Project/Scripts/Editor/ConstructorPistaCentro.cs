@@ -78,6 +78,8 @@ namespace Zacakart.EditorTools
             var matCasas = new Material[coloresCasas.Length];
             for (int i = 0; i < coloresCasas.Length; i++) matCasas[i] = Materiales.Obtener("Casa_" + i, coloresCasas[i]);
 
+            AplicarTexturas(matSuelo, matAsfalto, matBanqueta, matPasto, matCamino, matCasas, coloresCasas);
+
             // ---------- suelo ----------
             var suelo = GameObject.CreatePrimitive(PrimitiveType.Plane);
             suelo.name = "Suelo"; suelo.transform.SetParent(raiz, false);
@@ -85,7 +87,7 @@ namespace Zacakart.EditorTools
             suelo.GetComponent<Renderer>().sharedMaterial = matSuelo;
 
             // ---------- calles y banquetas ----------
-            var mCalle = new MallaB(); var mBanq = new MallaB(); var mLinea = new MallaB();
+            var mCalle = new MallaB { uv = 1f / 6f }; var mBanq = new MallaB { uv = 1f / 3f }; var mLinea = new MallaB();
             for (int ci = 0; ci < calles.Count; ci++)
             {
                 var c = calles[ci]; float hw = c.Medio;
@@ -110,13 +112,13 @@ namespace Zacakart.EditorTools
             var plaza = InsetConvexo(Bloque, 6.4f);
             var zonaPlaza = InsetConvexo(Bloque, 6.0f);
             var contPlaza = new GameObject("Jardin_Hidalgo").transform; contPlaza.SetParent(raiz, false);
-            var mPasto = new MallaB();
+            var mPasto = new MallaB { uv = 1f / 8f };
             Vector2 centro = Centroide(plaza);
             for (int i = 0; i < plaza.Length; i++)
                 mPasto.Tri(V3(centro, 0.08f), V3(plaza[i], 0.08f), V3(plaza[(i + 1) % plaza.Length], 0.08f));
             Objeto(contPlaza, "Pasto", mPasto.Crear("Zk_Pasto"), matPasto);
 
-            var mCaminos = new MallaB();
+            var mCaminos = new MallaB { uv = 1f / 3f };
             for (int i = 0; i < 2; i++)
             {
                 Vector2 m1 = (plaza[i] + plaza[(i + 1) % 4]) * 0.5f;
@@ -158,6 +160,8 @@ namespace Zacakart.EditorTools
                 arbol.localPosition = V3(p, 0f);
                 Util.Prim(PrimitiveType.Cylinder, arbol, "Tronco", new Vector3(0, 1.3f, 0), new Vector3(0.45f, 1.3f, 0.45f), matTronco, false);
                 Util.Prim(PrimitiveType.Sphere, arbol, "Copa", new Vector3(0, 3.9f, 0), new Vector3(4.2f, 3.6f, 4.2f), matCopa, false);
+                Util.Prim(PrimitiveType.Sphere, arbol, "Copa2", new Vector3(1.2f, 3.3f, 0.7f), new Vector3(3f, 2.6f, 3f), Materiales.Obtener("Pista_Copa2", "#4e8f43"), false);
+                Util.Prim(PrimitiveType.Sphere, arbol, "Copa3", new Vector3(-1.1f, 4.5f, -0.6f), new Vector3(2.8f, 2.4f, 2.8f), Materiales.Obtener("Pista_Copa3", "#356b33"), false);
                 arboles++;
             }
 
@@ -177,6 +181,7 @@ namespace Zacakart.EditorTools
             var rnd = new System.Random(1940);
             float[] alturas = { 4.5f, 4.5f, 4.5f, 6.5f, 6.5f, 6.5f, 8.5f, 8.5f, 11f };
             int nCasas = 0;
+            var listaCasas = new List<DatosCasa>();
             foreach (var c in calles)
             {
                 float hw = c.Medio;
@@ -202,12 +207,14 @@ namespace Zacakart.EditorTools
                             if (!Valida(caja, segs, zonaPlaza, cajas)) continue;
                             cajas.Add(caja);
                             float alto = alturas[rnd.Next(alturas.Length)];
-                            Casa(contCasas, caja, alto, matCasas[rnd.Next(matCasas.Length)], matCornisa, nCasas++);
+                            listaCasas.Add(new DatosCasa { caja = caja, alto = alto, mat = rnd.Next(matCasas.Length), n = nCasas++ });
                         }
                         pos += ancho + 0.3f + (float)rnd.NextDouble() * 0.9f;
                     }
                 }
             }
+
+            ConstruirCasas(contCasas, listaCasas, matCasas, matCornisa);
 
             // ---------- muros del límite del mapa ----------
             var limites = new GameObject("Limites").transform; limites.SetParent(raiz, false);
@@ -327,22 +334,22 @@ namespace Zacakart.EditorTools
                 cam.farClipPlane = 600f;
             }
             var luz = Object.FindAnyObjectByType<Light>();
-            if (luz != null)
-            {
-                luz.transform.rotation = Quaternion.Euler(52f, -35f, 0f);
-                luz.intensity = 1.25f;
-                luz.shadows = LightShadows.Soft;
-            }
+            ConfigurarAmbiente(raiz, luz, cam);
             var ctrl = new GameObject("ControlCarrera").AddComponent<ControlCarrera>();
             ctrl.indiceMeta = inicio;
             ctrl.totalVueltas = 3;
+            new GameObject("ControlModo").AddComponent<ControlModo>();
             new GameObject("SonidosCarrera").AddComponent<SonidosCarrera>();
             new GameObject("HUD").AddComponent<HUDJuego>();
             new GameObject("MenuPausa").AddComponent<MenuPausa>();
 
             // ---------- guardar ----------
             EditorSceneManager.SaveScene(escena, RutaEscena);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(RutaEscena, true) };
+            const string rutaMenu = "Assets/_Project/Escenas/Menu.unity";
+            var escenasBuild = new List<EditorBuildSettingsScene>();
+            if (System.IO.File.Exists(rutaMenu)) escenasBuild.Add(new EditorBuildSettingsScene(rutaMenu, true));
+            escenasBuild.Add(new EditorBuildSettingsScene(RutaEscena, true));
+            EditorBuildSettings.scenes = escenasBuild.ToArray();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log("[Zacakart] Pista Centro construida: " + calles.Count + " calles, " + nCasas + " edificios, " + puntos.Count + " puntos de circuito.");
@@ -383,6 +390,7 @@ namespace Zacakart.EditorTools
         {
             public List<Vector3> v = new List<Vector3>();
             public List<int> t = new List<int>();
+            public float uv = 0.25f; // escala del UV mundial (1/metros por repetición)
             public void Tri(Vector3 a, Vector3 b, Vector3 c)
             {
                 if (Vector3.Cross(b - a, c - a).y < 0f) { var x = b; b = c; c = x; }
@@ -394,6 +402,9 @@ namespace Zacakart.EditorTools
             {
                 var m = new Mesh { name = nombre, indexFormat = IndexFormat.UInt32 };
                 m.SetVertices(v); m.SetTriangles(t, 0);
+                var uvs = new List<Vector2>(v.Count);
+                for (int i = 0; i < v.Count; i++) uvs.Add(new Vector2(v[i].x * uv, v[i].z * uv));
+                m.SetUVs(0, uvs);
                 m.RecalculateNormals(); m.RecalculateBounds();
                 string ruta = "Assets/_Project/Mallas/" + nombre + ".asset";
                 var previa = AssetDatabase.LoadAssetAtPath<Mesh>(ruta);

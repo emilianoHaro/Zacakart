@@ -146,6 +146,7 @@ namespace Zacakart.EditorTools
             CrearMobiliarioJardin(detalles, centroPlaza, plazaInterior);
             CrearFarolasCalle(detalles, ruta);
             CrearBanderines(detalles, ruta);
+            CrearArbolitosCalle(detalles, ruta);
         }
 
         // ---------- parroquia ----------

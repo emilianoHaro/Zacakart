@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Escenas/Menu.unity
+    guid: 0eda4bd2dc7a75e4c99ce272a0a8f6d8
+  - enabled: 1
     path: Assets/_Project/Escenas/Pista_Centro.unity
     guid: abaa7f2572a67bc408c5f728030a4345
   m_configObjects:
