@@ -99,5 +99,24 @@ namespace Zacakart.Poderes
             var z = raiz.AddComponent<ZonaGolpe>(); z.tipo = TipoGolpe.Bache;
             return raiz;
         }
+
+        public static GameObject CrearCajaPoder(Vector3 pos, Transform padre)
+        {
+            var matCaja = Materiales.Obtener("CajaPoder_Cubo", "#ffb81c", 1.2f, 0.85f, 0.7f);
+            var matBorde = Materiales.Obtener("CajaPoder_Borde", "#ffffff", 0.8f);
+            var raiz = new GameObject("CajaPoder");
+            if (padre != null) raiz.transform.SetParent(padre, false);
+            raiz.transform.position = pos;
+            var vis = new GameObject("Visual").transform;
+            vis.SetParent(raiz.transform, false);
+            vis.localPosition = new Vector3(0f, 1.4f, 0f);
+            Util.Prim(PrimitiveType.Cube, vis, "Cubo", Vector3.zero, Vector3.one * 1.3f, matCaja, false, new Vector3(0f, 45f, 0f));
+            Util.Prim(PrimitiveType.Cube, vis, "Nucleo", Vector3.zero, Vector3.one * 0.7f, matBorde, false, new Vector3(45f, 0f, 45f));
+            var col = raiz.AddComponent<BoxCollider>();
+            col.isTrigger = true; col.size = new Vector3(2.2f, 2.6f, 2.2f); col.center = new Vector3(0f, 1.4f, 0f);
+            var caja = raiz.AddComponent<CajaPoder>();
+            caja.visual = vis;
+            return raiz;
+        }
     }
 }
