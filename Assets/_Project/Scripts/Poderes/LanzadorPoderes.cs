@@ -22,6 +22,7 @@ namespace Zacakart.Poderes
         public void Ejecutar(TipoPoder p)
         {
             Vector3 fwd = Util.Plano(transform.forward);
+            Sonar(p);
             switch (p)
             {
                 case TipoPoder.Nitro:
@@ -66,6 +67,19 @@ namespace Zacakart.Poderes
                     go.GetComponent<PatrullaPerseguidora>().Iniciar(yo, objetivo, rojo, azul);
                     break;
                 }
+            }
+        }
+
+        void Sonar(TipoPoder p)
+        {
+            Vector3 pos = transform.position;
+            switch (p)
+            {
+                case TipoPoder.Escudo: AudioFx.Reproducir(AudioFx.Escudo, pos, 0.8f); break;
+                case TipoPoder.Cohete: AudioFx.Reproducir(AudioFx.Cohete, pos, 0.9f); break;
+                case TipoPoder.Patrulla: AudioFx.Reproducir(AudioFx.Sirena, pos, 0.55f); break;
+                case TipoPoder.Aceite: AudioFx.Reproducir(AudioFx.Aceite, pos, 0.5f, 1.3f); break;
+                case TipoPoder.Stop: AudioFx.Reproducir(AudioFx.Stop, pos, 0.8f); break;
             }
         }
 

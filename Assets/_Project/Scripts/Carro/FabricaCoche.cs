@@ -85,6 +85,7 @@ namespace Zacakart.Carro
             raiz.AddComponent<InventarioPoderes>();
             raiz.AddComponent<LanzadorPoderes>();
             raiz.AddComponent<SonidosCarro>();
+            raiz.AddComponent<EfectosVisuales>().materialParticulas = Materiales.Particulas();
             return raiz;
         }
     }

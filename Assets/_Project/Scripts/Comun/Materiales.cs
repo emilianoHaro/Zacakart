@@ -60,6 +60,34 @@ namespace Zacakart.Comun
             return m;
         }
 
+        /// <summary>Material base para partículas (URP Particles/Unlit, transparente). En el editor se guarda como asset.</summary>
+        public static Material Particulas()
+        {
+#if UNITY_EDITOR
+            const string ruta = "Assets/_Project/Materiales/Auto/Particulas_Base.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(ruta);
+            if (m != null) return m;
+            var sh = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+            if (sh == null) return null;
+            AsegurarCarpeta("Assets/_Project");
+            AsegurarCarpeta("Assets/_Project/Materiales");
+            AsegurarCarpeta("Assets/_Project/Materiales/Auto");
+            m = new Material(sh) { name = "Particulas_Base" };
+            m.SetFloat("_Surface", 1f);
+            m.SetFloat("_Blend", 0f);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
+            m.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
+            m.SetInt("_ZWrite", 0);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = (int)RenderQueue.Transparent;
+            AssetDatabase.CreateAsset(m, ruta);
+            return m;
+#else
+            return null;
+#endif
+        }
+
 #if UNITY_EDITOR
         static Material ObtenerAsset(string nombre, string hex, float emision, float alfa, float brillo)
         {

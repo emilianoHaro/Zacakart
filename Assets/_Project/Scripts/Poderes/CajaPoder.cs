@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Zacakart.Comun;
 
 namespace Zacakart.Poderes
 {
@@ -47,6 +48,7 @@ namespace Zacakart.Poderes
             var elegido = libres[Random.Range(0, libres.Count)];
             if (!inv.Agregar(elegido)) return;
             FabricaPoderes.CrearDestello(transform.position + Vector3.up * 1.4f, "#ffd23f", 3.5f);
+            AudioFx.Reproducir(AudioFx.Pickup, transform.position, 0.8f);
             Activar(false);
             tiempoReaparece = Time.time + reaparecer;
         }
