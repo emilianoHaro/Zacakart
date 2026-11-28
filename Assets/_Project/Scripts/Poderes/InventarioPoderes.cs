@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Zacakart.Carrera;
 using Zacakart.Carro;
 
 namespace Zacakart.Poderes
@@ -31,7 +32,7 @@ namespace Zacakart.Poderes
                 entrada.AlUsarPoder += UsarSeleccionado;
                 entrada.AlPoderAnterior += Anterior;
                 entrada.AlPoderSiguiente += Siguiente;
-                entrada.AlDarPoderPrueba += p => Agregar(p);
+                entrada.AlDarPoderPrueba += p => { if (Debug.isDebugBuild) Agregar(p); };
                 entrada.AlClaxon += () => { var s = GetComponent<SonidosCarro>(); if (s != null) s.Tocar(); };
                 entrada.AlReiniciar += () => { var c = GetComponent<ControladorCarro>(); if (c != null) c.ReiniciarEnInicio(); };
             }
@@ -63,6 +64,8 @@ namespace Zacakart.Poderes
 
         public void UsarSeleccionado()
         {
+            var cr = ControlCarrera.Instancia;
+            if (cr != null && !cr.PuedeActuar) return;
             if (slots.Count == 0) { Mensaje?.Invoke("No tienes poderes"); return; }
             var p = slots[seleccionado];
             slots.RemoveAt(seleccionado);

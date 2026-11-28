@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Zacakart.Carrera;
 using Zacakart.Poderes;
 
 namespace Zacakart.Carro
@@ -26,6 +27,7 @@ namespace Zacakart.Carro
 
         void Update()
         {
+            if (ControlCarrera.Pausado) return;
             var k = Keyboard.current;
             var g = Gamepad.current;
 

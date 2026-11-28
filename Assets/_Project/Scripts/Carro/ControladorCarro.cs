@@ -45,6 +45,11 @@ namespace Zacakart.Carro
         public int NivelMini { get { return CargaDerrape >= tiempoMini2 ? 2 : (CargaDerrape >= tiempoMini1 ? 1 : 0); } }
         public EfectosCarro Efectos { get; private set; }
         public IEntradaCarro Entrada { get; set; }
+        /// <summary>La carrera lo activa en la cuenta regresiva: el coche ignora al conductor.</summary>
+        public bool Bloqueado { get; set; }
+        /// <summary>Si la carrera lo define, el coche reaparece donde diga (en vez de en la salida).</summary>
+        public System.Action AlReaparecer;
+        public event System.Action<int> MiniTurboLogrado;
 
         Rigidbody rb;
         float dirDerrape;
@@ -127,7 +132,7 @@ namespace Zacakart.Carro
 
             float acc = 0f, fre = 0f, dir = 0f;
             bool der = false;
-            if (Entrada != null && !Efectos.ControlBloqueado)
+            if (Entrada != null && !Efectos.ControlBloqueado && !Bloqueado)
             {
                 acc = Mathf.Clamp01(Entrada.Acelerar);
                 fre = Mathf.Clamp01(Entrada.Frenar);
@@ -225,6 +230,7 @@ namespace Zacakart.Carro
                 int n = NivelMini;
                 if (n == 1) Efectos.AplicarTurbo(0.8f, 1.25f, 2.2f);
                 else if (n == 2) Efectos.AplicarTurbo(1.5f, 1.4f, 2.6f);
+                if (n > 0 && MiniTurboLogrado != null) MiniTurboLogrado(n);
             }
             Derrapando = false;
             CargaDerrape = 0f;
@@ -256,7 +262,10 @@ namespace Zacakart.Carro
             if (Efectos != null) Efectos.LimpiarTodo();
         }
 
-        public void ReiniciarEnInicio() { Colocar(posInicio, rotInicio); }
+        public void ReiniciarEnInicio()
+        {
+            if (AlReaparecer != null) AlReaparecer(); else Colocar(posInicio, rotInicio);
+        }
 
         void LateUpdate()
         {
