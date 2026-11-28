@@ -13,6 +13,7 @@ namespace Zacakart.Poderes
         public float radioAlcance = 3.4f;
 
         ControladorCarro dueno, objetivo;
+        public ControladorCarro Objetivo { get { return objetivo; } }
         float t;
         Renderer luzRoja, luzAzul;
         Material matRoja, matAzul;

@@ -14,6 +14,7 @@ namespace Zacakart.Poderes
         public float radioImpacto = 2.3f;
 
         ControladorCarro dueno, objetivo;
+        public ControladorCarro Objetivo { get { return objetivo; } }
         float t;
 
         public void Iniciar(ControladorCarro duenoCohete, ControladorCarro objetivoCohete)

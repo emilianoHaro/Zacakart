@@ -21,14 +21,15 @@ namespace Zacakart.UI
         bool online;
 
         static readonly string[] principal = { "Jugar", "Crear sala (online)", "Unirse con código", "Salir" };
-        static readonly string[] modosTxt = BuildModos();
+        static string[] modosTxt = BuildModos();
         static readonly string[] codigoTxt = { "Entrar a la sala", "Volver" };
         GUIStyle titulo, sub, caja;
 
         static string[] BuildModos()
         {
-            var t = new string[ConfigPartida.Todos.Length + 1];
+            var t = new string[ConfigPartida.Todos.Length + 2];
             for (int i = 0; i < ConfigPartida.Todos.Length; i++) t[i] = ConfigPartida.Nombre(ConfigPartida.Todos[i]);
+            t[t.Length - 2] = "Dificultad bots: " + ConfigPartida.NombreDif(ConfigPartida.Dif);
             t[t.Length - 1] = "Volver";
             return t;
         }
@@ -81,7 +82,12 @@ namespace Zacakart.UI
                     else Salir();
                     break;
                 case Pantalla.Modos:
-                    if (ok >= ConfigPartida.Todos.Length) Ir(Pantalla.Principal);
+                    if (ok == ConfigPartida.Todos.Length)
+                    {
+                        ConfigPartida.Dif = (Dificultad)(((int)ConfigPartida.Dif + 1) % 4);
+                        modosTxt = BuildModos();
+                    }
+                    else if (ok > ConfigPartida.Todos.Length) Ir(Pantalla.Principal);
                     else { ConfigPartida.Modo = ConfigPartida.Todos[ok]; SceneManager.LoadScene(escenaJuego); }
                     break;
                 case Pantalla.Codigo:
@@ -153,7 +159,7 @@ namespace Zacakart.UI
             {
                 var rs = Rs(modosTxt.Length);
                 lista.Dibujar(modosTxt, rs, s);
-                string d = lista.sel < ConfigPartida.Todos.Length ? ConfigPartida.Descripcion(ConfigPartida.Todos[lista.sel]) : "Regresar al menú principal.";
+                string d = lista.sel < ConfigPartida.Todos.Length ? ConfigPartida.Descripcion(ConfigPartida.Todos[lista.sel]) : (lista.sel == ConfigPartida.Todos.Length ? "Cambia la dificultad de los bots (Mixta = cada bot tiene la suya)." : "Regresar al menú principal.");
                 MenuLista.Subtitulo(new Rect(Screen.width * 0.5f - 460 * s, rs[rs.Length - 1].yMax + 24 * s, 920 * s, 90 * s), d, s, new Color(1f, 0.95f, 0.7f));
             }
             else

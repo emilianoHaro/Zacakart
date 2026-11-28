@@ -2,10 +2,36 @@ namespace Zacakart.Carrera
 {
     public enum ModoJuego { Carrera, Contrarreloj, Destructor, PapaCaliente, Monedas }
 
+    public enum Dificultad { Mixta, Facil, Medio, Dificil }
+
     /// <summary>Modo elegido en el menú (se conserva al cambiar de escena).</summary>
     public static class ConfigPartida
     {
         public static ModoJuego Modo = ModoJuego.Carrera;
+
+        static Dificultad dif = (Dificultad)UnityEngine.PlayerPrefs.GetInt("zk_dif", 0);
+        public static Dificultad Dif
+        {
+            get { return dif; }
+            set { dif = value; UnityEngine.PlayerPrefs.SetInt("zk_dif", (int)value); }
+        }
+
+        public static string NombreDif(Dificultad d)
+        {
+            switch (d) { case Dificultad.Facil: return "Fácil"; case Dificultad.Medio: return "Medio"; case Dificultad.Dificil: return "Difícil"; default: return "Mixta"; }
+        }
+
+        /// <summary>Nivel real de un bot: el global elegido en el menú, o el propio del bot si es Mixta.</summary>
+        public static Zacakart.Carro.NivelBot NivelPara(Zacakart.Carro.NivelBot propio)
+        {
+            switch (dif)
+            {
+                case Dificultad.Facil: return Zacakart.Carro.NivelBot.Facil;
+                case Dificultad.Medio: return Zacakart.Carro.NivelBot.Medio;
+                case Dificultad.Dificil: return Zacakart.Carro.NivelBot.Dificil;
+                default: return propio;
+            }
+        }
 
         public static readonly ModoJuego[] Todos = { ModoJuego.Carrera, ModoJuego.Contrarreloj, ModoJuego.Destructor, ModoJuego.PapaCaliente, ModoJuego.Monedas };
 

@@ -87,7 +87,7 @@ namespace Zacakart.Carrera
                 var p = new Part { c = c, escalaBase = c.carro.escalaVelocidad };
                 partes.Add(p); mapa[c.carro] = p;
                 var bc = c.carro.GetComponent<BotCarrera>();
-                if (bc != null) p.nivel = bc.nivel;
+                if (bc != null) p.nivel = bc.NivelEfectivo;
                 if (Modo == ModoJuego.Carrera || Modo == ModoJuego.Contrarreloj) continue;
 
                 var cap = p;
