@@ -6,6 +6,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Zacakart.Camara;
+using Zacakart.Carrera;
 using Zacakart.Carro;
 using Zacakart.Comun;
 using Zacakart.Pista;
@@ -229,12 +230,15 @@ namespace Zacakart.EditorTools
             var circ = objCircuito.AddComponent<Circuito>();
             circ.puntos = tr;
 
+            // la meta va sobre Miguel Hidalgo, en una recta larga
+            int inicio = IndiceMasCercano(puntos, new Vector2(105, -49));
+
             // ---------- baches fijos ----------
             var obst = new GameObject("Obstaculos").transform; obst.SetParent(raiz, false);
-            float[] fracs = { 0.12f, 0.29f, 0.46f, 0.63f, 0.78f, 0.91f };
+            float[] fracs = { 0.12f, 0.27f, 0.48f, 0.62f, 0.84f, 0.96f };
             for (int i = 0; i < fracs.Length; i++)
             {
-                int idx = Mathf.Clamp(Mathf.RoundToInt(fracs[i] * puntos.Count), 0, puntos.Count - 1);
+                int idx = (inicio + Mathf.RoundToInt(fracs[i] * puntos.Count)) % puntos.Count;
                 Vector2 dir = (puntos[(idx + 1) % puntos.Count] - puntos[idx]).normalized;
                 Vector2 lat = new Vector2(dir.y, -dir.x) * (i % 2 == 0 ? 1.6f : -1.6f);
                 FabricaPoderes.CrearBache(V3(puntos[idx] + lat, 0f), obst);
@@ -242,10 +246,10 @@ namespace Zacakart.EditorTools
 
             // ---------- cajas de poder ----------
             var contCajas = new GameObject("CajasPoder").transform; contCajas.SetParent(raiz, false);
-            float[] fracsCajas = { 0.05f, 0.17f, 0.30f, 0.43f, 0.55f, 0.68f, 0.80f, 0.92f };
+            float[] fracsCajas = { 0.06f, 0.19f, 0.36f, 0.42f, 0.55f, 0.69f, 0.78f, 0.90f };
             for (int i = 0; i < fracsCajas.Length; i++)
             {
-                int idx = Mathf.Clamp(Mathf.RoundToInt(fracsCajas[i] * puntos.Count), 0, puntos.Count - 1);
+                int idx = (inicio + Mathf.RoundToInt(fracsCajas[i] * puntos.Count)) % puntos.Count;
                 Vector2 dir = (puntos[(idx + 1) % puntos.Count] - puntos[idx]).normalized;
                 Vector2 lat = new Vector2(dir.y, -dir.x);
                 for (int k = -1; k <= 1; k++)
@@ -253,7 +257,6 @@ namespace Zacakart.EditorTools
             }
 
             // ---------- salida / meta ----------
-            int inicio = IndiceMasCercano(puntos, new Vector2(40, -20));
             Vector2 dirIni = (puntos[(inicio + 1) % puntos.Count] - puntos[inicio]).normalized;
             var meta = new GameObject("Meta").transform; meta.SetParent(raiz, false);
             meta.position = V3(puntos[inicio], 0f);
@@ -274,17 +277,39 @@ namespace Zacakart.EditorTools
             }
 
             // ---------- coches ----------
+            AssetDatabase.DeleteAsset("Assets/_Project/Prefabs/Coche_Dummy.prefab");
             var prefabJugador = GuardarPrefab("Coche_Jugador", "#d8402a", true);
-            var prefabDummy = GuardarPrefab("Coche_Dummy", "#2a6fd8", false);
+            string[] nombresBots = { "Chuy", "Lupita", "Beto", "Toño", "Mari" };
+            string[] coloresBots = { "#2a6fd8", "#e8b21f", "#2f9e5b", "#8a4fd0", "#ef7fb0" };
+            NivelBot[] nivelesBots = { NivelBot.Facil, NivelBot.Facil, NivelBot.Medio, NivelBot.Medio, NivelBot.Dificil };
 
             var cochesRaiz = new GameObject("Coches").transform; cochesRaiz.SetParent(raiz, false);
-            Vector3 posJ = V3(puntos[inicio], 0.55f);
-            var jugador = (GameObject)PrefabUtility.InstantiatePrefab(prefabJugador, cochesRaiz);
-            jugador.transform.SetPositionAndRotation(posJ, Quaternion.LookRotation(new Vector3(dirIni.x, 0, dirIni.y)));
-            int idxD = (inicio + 3) % puntos.Count;
-            Vector2 dirD = (puntos[(idxD + 1) % puntos.Count] - puntos[idxD]).normalized;
-            var dummy = (GameObject)PrefabUtility.InstantiatePrefab(prefabDummy, cochesRaiz);
-            dummy.transform.SetPositionAndRotation(V3(puntos[idxD], 0.55f), Quaternion.LookRotation(new Vector3(dirD.x, 0, dirD.y)));
+            // parrilla de 6 lugares (2 columnas) detrás de la meta; el jugador sale en el 4.º lugar
+            int[] lugarBot = { 0, 1, 2, 4, 5 };
+            GameObject jugador = null;
+            for (int k = 0; k < 6; k++)
+            {
+                Vector2 dirG;
+                Vector2 pG = PuntoAtras(puntos, inicio, 6f + (k / 2) * 8f, out dirG);
+                Vector2 lat = new Vector2(dirG.y, -dirG.x) * ((k % 2 == 0) ? -2.3f : 2.3f);
+                Quaternion rotG = Quaternion.LookRotation(new Vector3(dirG.x, 0, dirG.y));
+                Vector3 posG = V3(pG + lat, 0.55f);
+                if (k == 3)
+                {
+                    jugador = (GameObject)PrefabUtility.InstantiatePrefab(prefabJugador, cochesRaiz);
+                    jugador.name = "Coche_Jugador";
+                    jugador.transform.SetPositionAndRotation(posG, rotG);
+                }
+                else
+                {
+                    int b = System.Array.IndexOf(lugarBot, k);
+                    var pf = GuardarPrefab("Coche_Bot_" + nombresBots[b], coloresBots[b], false);
+                    var bot = (GameObject)PrefabUtility.InstantiatePrefab(pf, cochesRaiz);
+                    bot.name = nombresBots[b];
+                    bot.transform.SetPositionAndRotation(posG, rotG);
+                    bot.GetComponent<BotCarrera>().nivel = nivelesBots[b];
+                }
+            }
 
             // ---------- cámara, luz y HUD ----------
             var cam = Camera.main;
@@ -304,7 +329,11 @@ namespace Zacakart.EditorTools
                 luz.intensity = 1.25f;
                 luz.shadows = LightShadows.Soft;
             }
+            var ctrl = new GameObject("ControlCarrera").AddComponent<ControlCarrera>();
+            ctrl.indiceMeta = inicio;
+            ctrl.totalVueltas = 3;
             new GameObject("HUD").AddComponent<HUDJuego>();
+            new GameObject("MenuPausa").AddComponent<MenuPausa>();
 
             // ---------- guardar ----------
             EditorSceneManager.SaveScene(escena, RutaEscena);
@@ -606,6 +635,25 @@ namespace Zacakart.EditorTools
         }
 
         // ---------- prefabs de coche ----------
+        /// <summary>Punto de la ruta que queda 'metros' detrás del índice dado, y la dirección de avance ahí.</summary>
+        static Vector2 PuntoAtras(List<Vector2> pts, int idx, float metros, out Vector2 dir)
+        {
+            int n = pts.Count;
+            Vector2 cur = pts[idx];
+            float resta = metros;
+            int i = idx;
+            while (resta > 0f)
+            {
+                int ant = (i - 1 + n) % n;
+                float seg = (cur - pts[ant]).magnitude;
+                if (seg >= resta) { cur = Vector2.Lerp(cur, pts[ant], resta / Mathf.Max(seg, 0.001f)); resta = 0f; }
+                else { resta -= seg; cur = pts[ant]; i = ant; }
+            }
+            dir = (pts[(i + 1) % n] - pts[i]).normalized;
+            if (dir.sqrMagnitude < 0.01f) dir = (pts[(i + 2) % n] - pts[i]).normalized;
+            return cur;
+        }
+
         static GameObject GuardarPrefab(string nombre, string hex, bool jugador)
         {
             var go = FabricaCoche.Crear(nombre, hex);
@@ -620,6 +668,7 @@ namespace Zacakart.EditorTools
                 var ia = go.AddComponent<EntradaIA>();
                 ia.velocidadObjetivoMax = 15f;
                 go.AddComponent<BotPoderes>();
+                go.AddComponent<BotCarrera>();
                 go.GetComponent<ControladorCarro>().escalaVelocidad = 0.8f;
                 sonidos.esJugador = false;
             }
