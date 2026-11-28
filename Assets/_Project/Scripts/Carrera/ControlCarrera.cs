@@ -49,6 +49,7 @@ namespace Zacakart.Carrera
         public int CuentaNumero { get; private set; }     // 3,2,1 ... 0 = ¡YA!
         public float TiempoCarrera { get { return Estado == EstadoCarrera.CuentaRegresiva ? 0f : (finJugador > 0f ? finJugador : Time.time - t0); } }
         public float TiempoYa { get { return Time.time - tYa; } }
+        public bool UsaVueltas { get { var m = ConfigPartida.Modo; return m == ModoJuego.Carrera || m == ModoJuego.Contrarreloj; } }
         public bool PuedeActuar { get { return Estado != EstadoCarrera.CuentaRegresiva; } }
 
         public event Action<int> AlContar;                // 3,2,1,0
@@ -174,7 +175,7 @@ namespace Zacakart.Carrera
             float along = dir.sqrMagnitude > 0.001f ? Vector3.Dot(new Vector3(pos.x - b.x, 0f, pos.z - b.z), dir.normalized) : 0f;
             c.frac = Mathf.Clamp(along / largo, -0.5f, 0.5f);
 
-            if (Estado == EstadoCarrera.CuentaRegresiva || c.termino) return;
+            if (Estado == EstadoCarrera.CuentaRegresiva || c.termino || !UsaVueltas) return;
 
             int vueltas = Mathf.FloorToInt(c.Progreso / N);
             if (vueltas < 0) vueltas = 0;
@@ -221,6 +222,9 @@ namespace Zacakart.Carrera
             });
             for (int i = 0; i < orden.Count; i++) orden[i].posicion = i + 1;
         }
+
+        /// <summary>Lo usan los modos sin vueltas (Destructor, Papa caliente, Monedas) para cerrar la partida.</summary>
+        public void TerminarModo() { if (Estado != EstadoCarrera.Terminada) { Estado = EstadoCarrera.Terminada; finJugador = Mathf.Max(0.01f, Time.time - t0); } }
 
         public IReadOnlyList<Corredor> Clasificacion { get { return orden; } }
         public int Total { get { return corredores.Count; } }

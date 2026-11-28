@@ -85,7 +85,7 @@ namespace Zacakart.UI
             {
                 foreach (var c in cr.Corredores)
                 {
-                    if (c.carro == null) continue;
+                    if (c.carro == null || !c.carro.gameObject.activeInHierarchy) continue;
                     Vector2 m = Mapear(c.carro.transform.position);
                     float x = area.x + m.x / ancho * area.width;
                     float y = area.y + (1f - m.y / alto) * area.height;

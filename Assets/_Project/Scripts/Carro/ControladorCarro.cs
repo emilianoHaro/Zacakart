@@ -50,6 +50,7 @@ namespace Zacakart.Carro
         /// <summary>Si la carrera lo define, el coche reaparece donde diga (en vez de en la salida).</summary>
         public System.Action AlReaparecer;
         public event System.Action<int> MiniTurboLogrado;
+        public event System.Action<ControladorCarro, float> Choque; // otro coche, velocidad relativa
 
         Rigidbody rb;
         float dirDerrape;
@@ -239,6 +240,11 @@ namespace Zacakart.Carro
         void OnCollisionEnter(Collision c)
         {
             if (c.relativeVelocity.magnitude > 6f) TerminarDerrape(false);
+            if (Choque != null && c.rigidbody != null)
+            {
+                var otro = c.rigidbody.GetComponent<ControladorCarro>();
+                if (otro != null) Choque(otro, c.relativeVelocity.magnitude);
+            }
         }
 
         void OnCollisionStay(Collision c)

@@ -146,6 +146,8 @@ namespace Zacakart.UI
             if (carrera != null && carrera.Jugador != null)
             {
                 var jug = carrera.Jugador;
+                if (carrera.UsaVueltas)
+                {
                 string pos = jug.posicion + "/" + carrera.Total;
                 estGrande.alignment = TextAnchor.MiddleRight;
                 var rPos = new Rect(Screen.width - 420 * s, 20 * s, 390 * s, 90 * s);
@@ -156,6 +158,8 @@ namespace Zacakart.UI
                 Sombra(new Rect(Screen.width - 420 * s, 105 * s, 390 * s, 40 * s), "Vuelta " + vuelta + "/" + carrera.totalVueltas, estMedio, new Color(1f, 0.95f, 0.5f), s);
                 Sombra(new Rect(Screen.width - 420 * s, 142 * s, 390 * s, 40 * s), ControlCarrera.Tiempo(carrera.TiempoCarrera), estMedio, Color.white, s);
                 estMedio.alignment = TextAnchor.MiddleCenter;
+                }
+                else if (ControlModo.Instancia != null) ControlModo.Instancia.DibujarHUD(s);
 
                 // minimapa
                 if (mapa.Listo)
@@ -165,6 +169,8 @@ namespace Zacakart.UI
                     mapa.Dibujar(new Rect(24 * s, Screen.height - alto - 24 * s, ancho, alto), carrera, s);
                 }
 
+                if (carrera.UsaVueltas)
+                {
                 // tabla de posiciones lateral
                 var clas = carrera.Clasificacion;
                 float ty = 210 * s;
@@ -179,6 +185,7 @@ namespace Zacakart.UI
                     GUI.Label(new Rect(fila.x + 16 * s, fila.y + 2 * s, fila.width, fila.height), (i + 1) + ". " + c.nombre, estChico);
                 }
                 estChico.fontSize = Mathf.RoundToInt(17 * s);
+                }
 
                 // cuenta regresiva
                 if (carrera.Estado == EstadoCarrera.CuentaRegresiva && carrera.CuentaNumero > 0)
@@ -193,7 +200,11 @@ namespace Zacakart.UI
                     Sombra(new Rect(0, Screen.height * 0.28f, Screen.width, 70 * s), avisoVuelta, estCentro, new Color(1f, 1f, 1f, a), s);
                 }
 
-                if (carrera.Estado == EstadoCarrera.Terminada && !ControlCarrera.Pausado) Resultados(carrera, s);
+                if (carrera.Estado == EstadoCarrera.Terminada && !ControlCarrera.Pausado)
+                {
+                    if (carrera.UsaVueltas) Resultados(carrera, s);
+                    else if (ControlModo.Instancia != null) ControlModo.Instancia.DibujarResultados(s);
+                }
             }
 
             // aviso
