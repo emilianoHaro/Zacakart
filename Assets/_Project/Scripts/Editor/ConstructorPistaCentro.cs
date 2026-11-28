@@ -21,7 +21,7 @@ namespace Zacakart.EditorTools
     /// Pista_Centro: calles, banquetas, plaza con kiosco, edificios de caja, muros, circuito, baches,
     /// coche del jugador y coche dummy. Se puede volver a ejecutar para reconstruirla.
     /// </summary>
-    public static class ConstructorPistaCentro
+    public static partial class ConstructorPistaCentro
     {
         const string RutaDatos = "Assets/_Project/Datos/calles_centro.txt";
         const string RutaEscena = "Assets/_Project/Escenas/Pista_Centro.unity";
@@ -169,6 +169,8 @@ namespace Zacakart.EditorTools
                 MuroInvisible(murosPlaza, (a + b) * 0.5f, (b - a).magnitude, 1.2f, 3f, Mathf.Atan2(-(b - a).y, (b - a).x) * Mathf.Rad2Deg, "Muro_Jardin_" + i);
             }
 
+            PrepararIglesia();
+
             // ---------- edificios de caja ----------
             var contCasas = new GameObject("Edificios").transform; contCasas.SetParent(raiz, false);
             var cajas = new List<Caja>();
@@ -229,6 +231,8 @@ namespace Zacakart.EditorTools
             }
             var circ = objCircuito.AddComponent<Circuito>();
             circ.puntos = tr;
+
+            CrearDetalles(raiz, centro, plaza, puntos);
 
             // la meta va sobre Miguel Hidalgo, en una recta larga
             int inicio = IndiceMasCercano(puntos, new Vector2(105, -49));
@@ -536,6 +540,7 @@ namespace Zacakart.EditorTools
             {
                 if (Mathf.Abs(p.x) > Limite - 4f || Mathf.Abs(p.y) > Limite - 4f) return false;
                 if (EnPoligono(p, zonaPlaza)) return false;
+                if (DentroReserva(p)) return false;
                 for (int i = 0; i < segs.Count; i++)
                     if (DistSeg(p, segs[i].a, segs[i].b) < segs[i].medio + Banqueta - 0.2f) return false;
             }
