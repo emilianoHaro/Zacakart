@@ -28,9 +28,9 @@ namespace Zacakart.Carro
         public float gravedadExtra = 12f;
 
         [Header("Derrape")]
-        public float velMinDerrape = 9f;
-        public float tiempoMini1 = 0.9f;
-        public float tiempoMini2 = 1.8f;
+        public float velMinDerrape = 7f;
+        public float tiempoMini1 = 0.45f;
+        public float tiempoMini2 = 1.0f;
 
         [Header("Visual (los asigna la fábrica)")]
         public Transform carroceria;
@@ -179,7 +179,7 @@ namespace Zacakart.Carro
             // ---------- derrape ----------
             if (!Derrapando)
             {
-                if (der && EnSuelo && vF > velMinDerrape && Mathf.Abs(dir) > 0.3f)
+                if (der && EnSuelo && vF > velMinDerrape && Mathf.Abs(dir) > 0.2f)
                 {
                     Derrapando = true;
                     dirDerrape = Mathf.Sign(dir);
@@ -194,17 +194,17 @@ namespace Zacakart.Carro
                 }
                 else
                 {
-                    CargaDerrape += dt * (0.7f + 0.5f * Mathf.Max(0f, dir * dirDerrape));
+                    CargaDerrape += dt * (1.3f + 0.8f * Mathf.Max(0f, dir * dirDerrape));
                 }
             }
 
             // ---------- giro ----------
             float steer = dir;
-            if (Derrapando) steer = dirDerrape * Mathf.Lerp(0.55f, 1.4f, (dir * dirDerrape + 1f) * 0.5f);
+            if (Derrapando) steer = dirDerrape * Mathf.Lerp(0.7f, 1.5f, (dir * dirDerrape + 1f) * 0.5f);
             float factorVel = Mathf.Clamp01(Mathf.Abs(vF) / 5f);
             float reduccionAlta = Mathf.Lerp(1f, 0.6f, Mathf.Clamp01(Mathf.Abs(vF) / velocidadMax));
             float signo = vF >= -0.5f ? 1f : -1f;
-            float yawGrados = steer * giroMax * factorVel * reduccionAlta * signo * (Derrapando ? 1.15f : 1f);
+            float yawGrados = steer * giroMax * factorVel * reduccionAlta * signo * (Derrapando ? 1.3f : 1f);
             if (Efectos.GirandoDescontrolado) yawGrados = Efectos.VelGiroDescontrolado;
             if (Efectos.Congelado) yawGrados = 0f;
 
