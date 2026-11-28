@@ -11,6 +11,9 @@ namespace Zacakart.UI
     public class MenuLista
     {
         public int sel;
+        /// <summary>-1 / +1 si en este cuadro pulsó izquierda / derecha (teclado, cruceta, stick); 0 si no.</summary>
+        public int lateral;
+        bool stickIzq, stickDer;
         bool stickArriba, stickAbajo;
         Vector2 mouseAnterior;
         static GUIStyle estTexto, estSub;
@@ -27,6 +30,7 @@ namespace Zacakart.UI
         public int Actualizar(Rect[] rs, out bool atras)
         {
             atras = false;
+            lateral = 0;
             int n = rs.Length; if (n == 0) return -1;
             if (sel < 0 || sel >= n) sel = 0;
             int activado = -1;
@@ -36,6 +40,8 @@ namespace Zacakart.UI
             {
                 if (k.upArrowKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame) sel = (sel + n - 1) % n;
                 if (k.downArrowKey.wasPressedThisFrame || k.sKey.wasPressedThisFrame) sel = (sel + 1) % n;
+                if (k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame) lateral = -1;
+                if (k.rightArrowKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame) lateral = 1;
                 if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame) activado = sel;
                 if (k.escapeKey.wasPressedThisFrame || k.backspaceKey.wasPressedThisFrame) atras = true;
             }
@@ -48,6 +54,13 @@ namespace Zacakart.UI
                 if (arr && !stickArriba) sel = (sel + n - 1) % n;
                 if (aba && !stickAbajo) sel = (sel + 1) % n;
                 stickArriba = arr; stickAbajo = aba;
+                if (g.dpad.left.wasPressedThisFrame) lateral = -1;
+                if (g.dpad.right.wasPressedThisFrame) lateral = 1;
+                float sx = g.leftStick.ReadValue().x;
+                bool izq = sx < -0.6f, der = sx > 0.6f;
+                if (izq && !stickIzq) lateral = -1;
+                if (der && !stickDer) lateral = 1;
+                stickIzq = izq; stickDer = der;
                 if (g.buttonSouth.wasPressedThisFrame) activado = sel;
                 if (g.buttonEast.wasPressedThisFrame) atras = true;
             }

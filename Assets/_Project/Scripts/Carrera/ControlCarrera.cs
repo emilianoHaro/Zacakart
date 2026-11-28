@@ -78,6 +78,7 @@ namespace Zacakart.Carrera
         {
             circuito = Circuito.Instancia;
             PantallaDividida.CrearSiHaceFalta();
+            Zacakart.Vehiculos.AplicadorVehiculos.AplicarATodos();
             foreach (var c in ControladorCarro.Todos)
             {
                 if (c == null) continue;

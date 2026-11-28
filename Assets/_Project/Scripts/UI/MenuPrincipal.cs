@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Zacakart.Carrera;
 using Zacakart.Red;
+using Zacakart.Vehiculos;
 
 namespace Zacakart.UI
 {
@@ -12,7 +13,7 @@ namespace Zacakart.UI
     {
         public string escenaJuego = "Pista_Centro";
 
-        enum Pantalla { Principal, Modos, Codigo, Dividida }
+        enum Pantalla { Principal, Modos, Codigo, Dividida, Garaje }
         Pantalla pantalla = Pantalla.Principal;
         readonly MenuLista lista = new MenuLista();
         string codigo = "";
@@ -20,7 +21,7 @@ namespace Zacakart.UI
         bool ocupado;
         bool online;
 
-        static readonly string[] principal = { "Jugar", "Pantalla dividida (local)", "Crear sala (online)", "Unirse con código", "Salir" };
+        static readonly string[] principal = { "Jugar", "Pantalla dividida (local)", "Garaje", "Crear sala (online)", "Unirse con código", "Salir" };
         static string[] modosTxt = BuildModos();
         static readonly string[] divididaTxt = { "2 jugadores", "3 jugadores", "4 jugadores", "Volver" };
         static readonly string[] codigoTxt = { "Entrar a la sala", "Volver" };
@@ -55,7 +56,7 @@ namespace Zacakart.UI
         Rect[] Rs(int n)
         {
             float s = S;
-            float y = pantalla == Pantalla.Modos ? Screen.height * 0.30f : Screen.height * 0.40f;
+            float y = pantalla == Pantalla.Modos ? Screen.height * 0.30f : (pantalla == Pantalla.Garaje ? Screen.height * 0.26f : Screen.height * 0.40f);
             return MenuLista.Rects(n, y, 560 * s, 74 * s, 16 * s);
         }
 
@@ -67,10 +68,11 @@ namespace Zacakart.UI
                 var k = Keyboard.current;
                 if (k != null && k.backspaceKey.wasPressedThisFrame && codigo.Length > 0) codigo = codigo.Substring(0, codigo.Length - 1);
             }
-            int n = pantalla == Pantalla.Principal ? principal.Length : (pantalla == Pantalla.Modos ? modosTxt.Length : (pantalla == Pantalla.Dividida ? divididaTxt.Length : codigoTxt.Length));
+            int n = pantalla == Pantalla.Principal ? principal.Length : (pantalla == Pantalla.Modos ? modosTxt.Length : (pantalla == Pantalla.Dividida ? divididaTxt.Length : (pantalla == Pantalla.Garaje ? 5 : codigoTxt.Length)));
             bool atras;
             int ok = lista.Actualizar(Rs(n), out atras);
             if (pantalla == Pantalla.Codigo && Keyboard.current != null && Keyboard.current.backspaceKey.wasPressedThisFrame) atras = false;
+            if (pantalla == Pantalla.Garaje && lista.lateral != 0 && lista.sel < 4) CatalogoVehiculos.Cambiar(lista.sel, lista.lateral);
             if (atras && pantalla != Pantalla.Principal) { Ir(Pantalla.Principal); return; }
             if (ok < 0) return;
 
@@ -79,9 +81,14 @@ namespace Zacakart.UI
                 case Pantalla.Principal:
                     if (ok == 0) Ir(Pantalla.Modos);
                     else if (ok == 1) Ir(Pantalla.Dividida);
-                    else if (ok == 2) { online = true; ConfigPartida.JugadoresLocales = 1; ConfigPartida.Modo = ModoJuego.Carrera; Crear(); }
-                    else if (ok == 3) Ir(Pantalla.Codigo);
+                    else if (ok == 2) Ir(Pantalla.Garaje);
+                    else if (ok == 3) { online = true; ConfigPartida.JugadoresLocales = 1; ConfigPartida.Modo = ModoJuego.Carrera; Crear(); }
+                    else if (ok == 4) Ir(Pantalla.Codigo);
                     else Salir();
+                    break;
+                case Pantalla.Garaje:
+                    if (ok == 4) Ir(Pantalla.Principal);
+                    else if (ok >= 0) CatalogoVehiculos.Cambiar(ok, 1);
                     break;
                 case Pantalla.Dividida:
                     if (ok < 3) { ConfigPartida.JugadoresLocales = ok + 2; ConfigPartida.Modo = ModoJuego.Carrera; SceneManager.LoadScene(escenaJuego); }
@@ -134,6 +141,27 @@ namespace Zacakart.UI
             catch (Exception e) { estado = "No se pudo unir: " + e.Message; Debug.LogWarning(estado); ocupado = false; }
         }
 
+        void DibujarFicha(Vehiculo v, Rect r, float s)
+        {
+            var prev = GUI.color;
+            GUI.color = new Color(0, 0, 0, 0.55f); GUI.DrawTexture(r, Texture2D.whiteTexture);
+            Color col; ColorUtility.TryParseHtmlString(v.colorHex, out col);
+            GUI.color = col; GUI.DrawTexture(new Rect(r.x, r.y, 12 * s, r.height), Texture2D.whiteTexture);
+            GUI.color = prev;
+            MenuLista.Subtitulo(new Rect(r.x + 24 * s, r.y + 8 * s, r.width * 0.5f, 34 * s), v.nombre + (v.EsModelo ? "  (modelo propio)" : ""), s * 1.3f, Color.white);
+            MenuLista.Subtitulo(new Rect(r.x + 24 * s, r.y + 52 * s, r.width * 0.45f, r.height - 60 * s), v.descripcion, s, new Color(1f, 0.95f, 0.7f));
+            string[] et = { "Velocidad", "Aceleración", "Manejo", "Agarre" };
+            float[] vl = { v.velocidad, v.aceleracion, v.manejo, v.agarre };
+            for (int i = 0; i < 4; i++)
+            {
+                float y = r.y + 14 * s + i * 40 * s, x = r.x + r.width * 0.52f;
+                MenuLista.Subtitulo(new Rect(x, y, 130 * s, 30 * s), et[i], s * 0.9f, Color.white);
+                GUI.color = new Color(1, 1, 1, 0.2f); GUI.DrawTexture(new Rect(x + 140 * s, y + 8 * s, 250 * s, 14 * s), Texture2D.whiteTexture);
+                GUI.color = new Color(1f, 0.82f, 0.2f); GUI.DrawTexture(new Rect(x + 140 * s, y + 8 * s, 250 * s * Mathf.Clamp01((vl[i] - 0.7f) / 0.6f), 14 * s), Texture2D.whiteTexture);
+                GUI.color = prev;
+            }
+        }
+
         void OnGUI()
         {
             float s = S;
@@ -167,6 +195,16 @@ namespace Zacakart.UI
                 lista.Dibujar(modosTxt, rs, s);
                 string d = lista.sel < ConfigPartida.Todos.Length ? ConfigPartida.Descripcion(ConfigPartida.Todos[lista.sel]) : (lista.sel == ConfigPartida.Todos.Length ? "Cambia la dificultad de los bots (Mixta = cada bot tiene la suya)." : "Regresar al menú principal.");
                 MenuLista.Subtitulo(new Rect(Screen.width * 0.5f - 460 * s, rs[rs.Length - 1].yMax + 24 * s, 920 * s, 90 * s), d, s, new Color(1f, 0.95f, 0.7f));
+            }
+            else if (pantalla == Pantalla.Garaje)
+            {
+                var txt = new string[5];
+                for (int i = 0; i < 4; i++) txt[i] = "J" + (i + 1) + ":  ◄  " + CatalogoVehiculos.DeJugador(i).nombre + "  ►";
+                txt[4] = "Volver";
+                var rs = Rs(5);
+                lista.Dibujar(txt, rs, s);
+                if (lista.sel < 4) DibujarFicha(CatalogoVehiculos.DeJugador(lista.sel), new Rect(Screen.width * 0.5f - 460 * s, rs[4].yMax + 22 * s, 920 * s, 190 * s), s);
+                else MenuLista.Subtitulo(new Rect(Screen.width * 0.5f - 460 * s, rs[4].yMax + 22 * s, 920 * s, 60 * s), "Elige el coche de cada jugador (izquierda / derecha o Enter). J2 a J4 se usan en pantalla dividida.", s, new Color(1f, 0.95f, 0.7f));
             }
             else if (pantalla == Pantalla.Dividida)
             {

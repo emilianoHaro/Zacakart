@@ -1,0 +1,21 @@
+VEHICULOS PROPIOS DE ZACAKART
+=============================
+
+1) Mete tus modelos (.fbx) en esta carpeta: Assets/_Project/Vehiculos/
+   El nombre del archivo = nombre del coche (ej: Camioneta_Roja.fbx).
+2) En Unity: menu  Zacakart > Importar vehiculos (FBX).
+   Crea un prefab por modelo en Assets/_Project/Resources/Vehiculos/ (los que ya existen no se tocan).
+3) Abre cada prefab y ajusta el componente DatosVehiculo:
+   - nombre, descripcion, color del minimapa
+   - velocidad / aceleracion / manejo / agarre (1 = igual al coche base)
+   - largo (el modelo se escala solo a ese largo), rotacionY (si mira al lado equivocado: 90, 180, 270), alturaExtra
+4) Aparecen solos en el menu Garaje y se pueden elegir por jugador. Los bots tambien los usan (solo visual).
+
+ESPECIFICACIONES DEL MODELO (para que entre sin ajustes)
+- Formato FBX (un solo archivo), unidades en metros, escala 1 (largo ~4 m, ancho ~1.8 m, alto ~1.4 m).
+- Frente del coche hacia +Z y arriba hacia +Y. Si no, usa rotacionY.
+- Origen (pivote) en el centro del coche, a la altura del piso o del chasis (la altura se ajusta sola para apoyar las llantas).
+- Triangulos: ideal 5,000 a 15,000 por coche (maximo 25,000). Bots y jugadores comparten modelo, hay hasta 6 coches en pantalla.
+- Ruedas incluidas en el mismo modelo (por ahora no giran). Sin luces, camaras, huesos ni animaciones.
+- Materiales: pocos (1 a 4). Texturas incluidas en el FBX o junto a el, tamano maximo 1024x1024.
+- Sin colliders: el juego usa su propia caja de choque.
