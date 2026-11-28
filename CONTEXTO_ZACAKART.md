@@ -40,3 +40,12 @@ Orden: 1 carrera (cuenta 3-2-1, vueltas, posiciones) · 2 bots con dificultad y 
 - Modelos reales de vehículos/personajes (los entrega Emiliano), más pistas (Infonavit, Barrio Alto, Tecnológico, Caxcanex), modos de juego.
 - Decidir host de jugador vs servidor dedicado (investigación pendiente).
 - Elegir música y dirección de arte.
+
+## Sesión 2026-11-28 (tarde): modos, menús y gráficos [HECHO]
+- Menús (`UI/MenuLista.cs`, `MenuPausa.cs`, `MenuPrincipal.cs`): leen teclado, mando (cruceta, stick, A/B) y mouse directo del Input System en Update (sirven con timeScale 0). Pantallas: Principal → Modos → (Código de sala).
+- Modos (`Carrera/ConfigPartida.cs` guarda el modo elegido; `Carrera/ControlModo.cs` pone las reglas; `Carro/EntradaCaza.cs` es el conductor de los bots fuera del circuito):
+  Carrera, Contrarreloj (sin bots, récord en PlayerPrefs `zk_rec_ctr`), Destructor (100 de vida, daño por choque y poderes, zona segura que se achica), Papa caliente (la papa explota al jugador que la tiene; se pasa chocando), Monedas locas (90 s, las azules valen 5).
+  `ControlCarrera.UsaVueltas` separa los modos con vueltas de los demás; `ControladorCarro.Choque` avisa choques entre coches.
+- Gráficos (`Editor/ConstructorPistaCentro.Graficos.cs`): texturas procedurales guardadas como .asset de texto en `Assets/_Project/Texturas`, edificios con fachada (ventanas, puertas, rejas; una malla por color), cielo procedural, niebla, sol cálido, post-proceso (ACES, bloom, color, viñeta), MSAA 4x y sombras a 140 m en `Assets/Settings/PC_RPAsset`, árboles en banquetas. Para ver cambios: menú `Zacakart/Construir pista Centro`.
+- El constructor ahora deja `Menu` y `Pista_Centro` en Build Settings.
+- Pendiente / ideas: modelos reales de coches (FBX de Emiliano), SSAO, minimapa con zona, más pistas (Barrio Alto, Infonavit...), online real (vincular Unity Cloud), sincronizar coches con Netcode, selección de coche y personajes, tienda, música.
