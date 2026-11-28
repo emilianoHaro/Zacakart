@@ -29,7 +29,7 @@ Orden: 1 carrera (cuenta 3-2-1, vueltas, posiciones) · 2 bots con dificultad y 
 - [HECHO] 2 Bots: `BotCarrera` (Facil/Medio/Dificil + elástico) y `BotPoderes` (usa poderes según contexto). Parrilla de 6 lugares, jugador sale 4.º.
 - [HECHO] 3 HUD con posición/vuelta/tiempo/tabla, `MiniMapa`, `MenuPausa` (Esc/Start), resultados (Enter/A reinicia).
 - [HECHO] 4 Sonidos y partículas: `AudioFx` (clips por código), `EfectosVisuales` (humo, chispas por nivel de mini-turbo, fuego, golpes), `SonidosCarrera` (cuenta, vuelta, meta).
-- [PENDIENTE] 5, 6, 7 (si esta sesión se corta, retomar en el primero sin HECHO).
+- [HECHO] 5 (iglesia y jardín). [HECHO] 6 (base multijugador: Scripts/Red/ServicioSalas.cs, UI/MenuPrincipal.cs, escena Menu; paquete com.unity.services.multiplayer 2.5.0). [HECHO] 7 (verificación). Pendiente futuro: vincular el proyecto a Unity Cloud, probar salas online y sincronizar coches con Netcode (ClientNetworkTransform).
 
 ## Notas técnicas útiles
 - Para probar en Play desde MCP hay que poner `Application.runInBackground = true` (Unity sin foco se congela). Se resetea al recargar la escena.
