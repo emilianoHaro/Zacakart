@@ -1,0 +1,48 @@
+# Calles del Corte 1 "Centro" de Tlaltenango (Jardín Hidalgo = 0,0).
+# Fuente: OpenStreetMap (c) colaboradores de OpenStreetMap, licencia ODbL.
+# Formato: nombre|tipo|x,z,x,z,...   (metros; x = este, z = norte)
+# tipo: p = principal, s = secundaria, t = terciaria, r = residencial
+Av. Álvaro Obregón|r|-2,-250,-1,-244,2,-234,12,-189
+Ignacio Allende|r|-74,-306,-178,-274,-249,-258,-288,-249
+Heróico Colegio Militar|r|233,-176,182,-164,104,-147
+Av. Álvaro Obregón|r|29,-83,31,-73,34,-60,38,-36,47,6,59,44
+Ignacio Zaragoza|r|-41,31,-57,-43,-73,-111,-104,-231
+Francisco I. Madero|r|34,-60,-57,-43,-114,-34,-123,-38,-146,-45,-156,-45,-200,-42,-237,-39,-280,-36,-300,-35
+Miguel Hidalgo|r|291,-86,252,-79,248,-79,197,-69,129,-54,88,-46,38,-36
+Av. Nacional|p|235,320,209,219,192,158,169,69,149,13,139,-21,129,-54
+Moctezuma|r|142,234,209,219
+Xicoténcatl|r|91,186,97,180,192,158,242,145,298,130
+Av. Nacional Norte|p|104,-147,78,-260,75,-270
+Niños Héroes|r|104,-147,29,-129,21,-128,-73,-111,-117,-101,-208,-80,-243,-71
+F. García Salinas|r|242,-128,233,-176,228,-201,223,-228,213,-284,210,-299
+Leona Vicario|r|-260,124,-270,62,-280,-36
+16 de Septiembre|r|-109,48,-112,10,-114,-34
+Juan Aldama Norte|t|-284,-219,-243,-71,-237,-39
+Josefa Ortiz de Domínguez|r|59,44,149,13,212,-7,263,-23,302,-33
+F. García Salinas|r|313,194,298,130,278,48
+Av. Morelos|r|242,-128,188,-116,117,-101,29,-83
+F. García Salinas|r|169,-269,182,-164,188,-116,197,-69
+Privada González Ortega|r|-147,-185,-117,-101
+Acapulco|r|-328,-218,-312,-220,-284,-219,-273,-218,-243,-222,-211,-226,-203,-226,-183,-231,-175,-234,-165,-236,-132,-238,-104,-231,-89,-228,-27,-239,-1,-244,78,-260,116,-263,169,-269
+Zacatecas Norte|r|-243,-222,-208,-80,-200,-42
+Av. Primo Verdad Poniente|r|16,112,70,96,123,82,169,69
+Ignacio Zaragoza|r|-30,73,-41,31
+Libertad Poniente|r|-183,71,-196,88,-217,112,-226,117,-260,124
+Av. Álvaro Obregón|r|59,44,70,96,91,186,90,190,90,196,95,206,122,239,142,263,145,278,144,293
+Josefa Ortiz de Domínguez|r|59,44,-4,65,-30,73,-67,85,-75,90
+F. García Salinas|r|225,56,242,145,255,208
+Benito Juárez|r|197,-69,205,-40,212,-7
+Libertad Poniente|t|-157,59,-183,71
+Libertad Poniente|r|-41,31,-47,31,-109,48,-157,59
+F. García Salinas|r|212,-7,225,56
+Av. Álvaro Obregón|r|29,-83,21,-128,11,-175,12,-189
+5 de Mayo|r|-4,65,16,112
+Josefa Ortiz de Domínguez|t|-4,133,-75,90,-116,80,-139,76,-151,71,-157,59
+Juan Aldama|t|-237,-39,-231,15,-225,56
+Josefa Ortiz de Domínguez|t|-225,56,-183,71
+Av. Nacional|p|129,-54,122,-80,117,-101
+Av. Nacional|p|117,-101,104,-147
+F. García Salinas|r|242,-128,248,-79
+Av. Primo Verdad|r|278,48,225,56,169,69
+F. García Salinas|r|278,48,263,-23
+Libertad Poniente|r|47,6,-41,31
