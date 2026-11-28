@@ -332,6 +332,7 @@ namespace Zacakart.EditorTools
             var ctrl = new GameObject("ControlCarrera").AddComponent<ControlCarrera>();
             ctrl.indiceMeta = inicio;
             ctrl.totalVueltas = 3;
+            new GameObject("SonidosCarrera").AddComponent<SonidosCarrera>();
             new GameObject("HUD").AddComponent<HUDJuego>();
             new GameObject("MenuPausa").AddComponent<MenuPausa>();
 

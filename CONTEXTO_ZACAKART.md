@@ -7,11 +7,11 @@ Juego de carreras estilo Mario Kart, multijugador, en las calles reales de Tlalt
 - Paquetes: Netcode for GameObjects 2.14.0, Cinemachine 3.1.8, MCP for Unity 10.3.0.
 - Código en `Assets/_Project/` (Scripts por carpeta: Carro, Poderes, Pista, Camara, UI, Comun, Editor).
 - Pista generada con el menú `Zacakart/Construir pista Centro` (datos OSM en `Datos/calles_centro.txt`, plaza en 0,0, metros).
-- Escena: `Escenas/Pista_Centro.unity`. Prefabs: Coche_Jugador, Coche_Dummy.
+- Escena: `Escenas/Pista_Centro.unity`. Prefabs: Coche_Jugador y Coche_Bot_* (5 bots: Chuy, Lupita, Beto, Toño, Mari).
 
 ## Controles
-- Teclado: W/S, A/D, Shift/Espacio derrape, F usar poder, Q/E cambiar poder, H claxon, R reiniciar. Teclas 1-6 dan poderes de prueba, F1 oculta ayuda.
-- Control: RT acelera, LT frena, stick izq gira, A derrapa, Y usa poder, LB/RB cambian poder, B claxon.
+- Teclado: W/S, A/D, Shift/Espacio derrape, F usar poder, Q/E cambiar poder, H claxon, R reaparecer en la pista, Esc pausa. Teclas 1-6 dan poderes de prueba (solo en editor/dev build), F1 oculta ayuda.
+- Control: RT acelera, LT frena, stick izq gira, A derrapa, Y usa poder, LB/RB cambian poder, B claxon, Start pausa.
 - Inventario: hasta 3 poderes distintos.
 
 ## Poderes (efectos aprobados)
@@ -23,7 +23,20 @@ Nitro 3 s, Escudo 6 s, Aceite, Cohete, Patrulla (congela 3 s), Stop (1.5 s), Bac
 - No desviar las prioridades de noviembre: Randomgedon, PetCare, Chicago_1940.
 - Proyecto completo planeado: diciembre 2026 a febrero 2027.
 
-## Pendiente
-- Item boxes y recogida de poderes, vueltas/meta, modelos reales, detalles (iglesia).
-- Relay/Lobby y decidir host de jugador vs servidor dedicado.
-- Elegir las 3 zonas/pistas, música y dirección de arte.
+## Plan de la sesión 2026-11-27/28 (6 puntos pedidos por Emiliano) y progreso
+Orden: 1 carrera (cuenta 3-2-1, vueltas, posiciones) · 2 bots con dificultad y poderes · 3 pausa/reinicio/minimapa · 4 sonidos y partículas · 5 plaza e iglesia · 6 base multijugador Relay/Lobby · 7 verificar todo.
+- [HECHO] 1 Carrera: `Scripts/Carrera/ControlCarrera.cs` (3 vueltas, meta en Miguel Hidalgo, posiciones, resultados, reaparecer con R).
+- [HECHO] 2 Bots: `BotCarrera` (Facil/Medio/Dificil + elástico) y `BotPoderes` (usa poderes según contexto). Parrilla de 6 lugares, jugador sale 4.º.
+- [HECHO] 3 HUD con posición/vuelta/tiempo/tabla, `MiniMapa`, `MenuPausa` (Esc/Start), resultados (Enter/A reinicia).
+- [HECHO] 4 Sonidos y partículas: `AudioFx` (clips por código), `EfectosVisuales` (humo, chispas por nivel de mini-turbo, fuego, golpes), `SonidosCarrera` (cuenta, vuelta, meta).
+- [PENDIENTE] 5, 6, 7 (si esta sesión se corta, retomar en el primero sin HECHO).
+
+## Notas técnicas útiles
+- Para probar en Play desde MCP hay que poner `Application.runInBackground = true` (Unity sin foco se congela). Se resetea al recargar la escena.
+- Builder: menú `Zacakart/Construir pista Centro` regenera escena, mallas y prefabs. Commits desde la VM: solo texto (sin LFS); PNG/binarios los sube Emiliano.
+- Vueltas ~75 s con bots y poderes golpeando; ajustar `totalVueltas` en el objeto ControlCarrera si se quiere más corto.
+
+## Pendiente a futuro
+- Modelos reales de vehículos/personajes (los entrega Emiliano), más pistas (Infonavit, Barrio Alto, Tecnológico, Caxcanex), modos de juego.
+- Decidir host de jugador vs servidor dedicado (investigación pendiente).
+- Elegir música y dirección de arte.
